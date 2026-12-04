@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.groundtruth/
+.cache/
+*.log
+.DS_Store
+.env
+.env.*
