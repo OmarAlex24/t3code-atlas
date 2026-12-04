@@ -1,0 +1,177 @@
+name: Docs
+
+# Regenerates the atlas whenever upstream T3 Code tags a release or nightly, Groundtruth
+# changes, or this repository's config changes. Scheduled runs that find nothing new stop
+# after the `check` job (a few seconds, no build minutes spent on Node or extraction).
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild and redeploy even if nothing changed
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash # -eo pipefail
+
+env:
+  UPSTREAM: https://github.com/pingdotgg/t3code.git
+  GROUNDTRUTH: OmarAlex24/groundtruth
+  # Mirrors of the channel patterns in groundtruth.config.ts (POSIX ERE), used only to
+  # decide whether a rebuild is needed; Groundtruth itself resolves channels from the config.
+  STABLE_TAG: '^v[0-9]+\.[0-9]+\.[0-9]+$'
+  NIGHTLY_TAG: '^v[0-9]+\.[0-9]+\.[0-9]+-nightly\.[0-9]{8}\.[0-9]+$'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      key: ${{ steps.key.outputs.key }}
+      hit: ${{ steps.cache.outputs.cache-hit == 'true' }}
+      groundtruth: ${{ steps.key.outputs.groundtruth }}
+      build: ${{ steps.cache.outputs.cache-hit != 'true' || inputs.force == true }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve latest tags and Groundtruth HEAD
+        id: key
+        run: |
+          refs=$(git ls-remote --tags "$UPSTREAM")
+          # latest <variable> <pattern>: newest matching tag (version order) and its commit.
+          latest() {
+            local tag sha
+            tag=$(awk '{ sub("^refs/tags/", "", $2); print $2 }' <<<"$refs" | grep -v '\^{}$' | grep -E "$2" | sort -V | tail -n 1) || true
+            if [ -z "$tag" ]; then echo "::error::no upstream tag matches $2"; exit 1; fi
+            # Prefer the peeled commit of an annotated tag.
+            sha=$(awk -v ref="refs/tags/$tag^{}" '$2 == ref { print $1 }' <<<"$refs")
+            [ -n "$sha" ] || sha=$(awk -v ref="refs/tags/$tag" '$2 == ref { print $1 }' <<<"$refs")
+            printf -v "$1" '%s %s' "$tag" "$sha"
+          }
+          latest stable "$STABLE_TAG"
+          latest nightly "$NIGHTLY_TAG"
+          groundtruth=$(git ls-remote "https://github.com/$GROUNDTRUTH.git" HEAD | cut -f1)
+          config=$(cat groundtruth.config.ts .github/workflows/docs.yml | sha256sum | cut -c1-16)
+          key=$(printf '%s\n' "$stable" "$nightly" "$groundtruth" "$config" | sha256sum | cut -c1-32)
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+          echo "groundtruth=$groundtruth" >> "$GITHUB_OUTPUT"
+          {
+            echo "| Input | Value |"
+            echo "| --- | --- |"
+            echo "| stable | \`$stable\` |"
+            echo "| nightly | \`$nightly\` |"
+            echo "| groundtruth | \`$groundtruth\` |"
+            echo "| config | \`$config\` |"
+            echo "| key | \`built-$key\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Already built?
+        id: cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .gt/built
+          key: built-${{ steps.key.outputs.key }}
+          lookup-only: true
+
+      - name: Report
+        run: |
+          if [ "${{ steps.cache.outputs.cache-hit }}" = "true" ] && [ "${{ inputs.force }}" != "true" ]; then
+            echo "Up to date (built-${{ steps.key.outputs.key }}); skipping the build." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Building built-${{ steps.key.outputs.key }}." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+
+  build:
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out Groundtruth
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.GROUNDTRUTH }}
+          ref: ${{ needs.check.outputs.groundtruth }}
+          path: .groundtruth-fw
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: .groundtruth-fw/package.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: .groundtruth-fw/pnpm-lock.yaml
+
+      - name: Build Groundtruth
+        working-directory: .groundtruth-fw
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          mkdir -p "$RUNNER_TEMP/bin"
+          ln -s "$PWD/packages/cli/bin/grt.js" "$RUNNER_TEMP/bin/grt"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Restore the fact cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .gt/cache
+          key: gt-facts-${{ needs.check.outputs.key }}
+          restore-keys: gt-facts-
+
+      - name: Build the atlas
+        run: grt build --config groundtruth.config.ts --base /t3code-atlas/ --out dist
+
+      - name: Validate snapshots
+        run: grt doctor dist/stable/snapshot.json dist/nightly/snapshot.json | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Save the fact cache
+        uses: actions/cache/save@v4
+        with:
+          path: .gt/cache
+          key: gt-facts-${{ needs.check.outputs.key }}
+
+  deploy:
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      # Recorded only after a successful deploy, so a failed deploy is retried on the next run.
+      - name: Mark as built
+        if: needs.check.outputs.hit != 'true'
+        run: mkdir -p .gt && echo "${{ needs.check.outputs.key }}" > .gt/built
+
+      - if: needs.check.outputs.hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .gt/built
+          key: built-${{ needs.check.outputs.key }}

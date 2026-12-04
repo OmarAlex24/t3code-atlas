@@ -1,6 +1,7 @@
 node_modules/
 dist/
-.groundtruth/
+.gt/
+.groundtruth-fw/
 .cache/
 *.log
 .DS_Store
