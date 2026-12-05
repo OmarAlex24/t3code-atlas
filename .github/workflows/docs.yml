@@ -101,7 +101,7 @@ jobs:
     timeout-minutes: 45
     environment:
       name: cloudflare-pages
-      url: https://t3code.omaralex.dev
+      url: https://t3code.everdoc.dev
     steps:
       - uses: actions/checkout@v4
 

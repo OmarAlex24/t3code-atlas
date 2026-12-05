@@ -5,9 +5,9 @@ import { join } from "node:path";
 import { test } from "node:test";
 import sharp from "sharp";
 import { compareImages } from "./diff.mjs";
-import { imageEntries, readManifest, VISUALS } from "./release.mjs";
+import { discoveredScreens, imageEntries, isListed, listImages, readManifest, VISUALS } from "./release.mjs";
 
-const screenshot = readFileSync(join(VISUALS, "settings/general.dark.webp"));
+const screenshot = readFileSync(join(VISUALS, "routes/settings/general.dark.webp"));
 const raw = await sharp(screenshot).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
 const encode = (data, options = { lossless: true }) => sharp(data, { raw: raw.info }).webp(options).toBuffer();
 
@@ -51,8 +51,19 @@ test("different dimensions are changed", async () => {
 test("visuals/manifest.json matches every committed screenshot", () => {
   const manifest = readManifest();
   const onDisk = imageEntries();
-  assert.equal(Object.keys(onDisk).length, 32);
+  assert.ok(Object.keys(onDisk).length >= 40, `${Object.keys(onDisk).length} screenshots`);
   assert.deepEqual(manifest.images, onDisk);
   assert.match(manifest.version, /^v\d+\.\d+\.\d+$/);
   assert.match(manifest.commit, /^[0-9a-f]{40}$/);
+});
+
+test("every discovered screen has its screenshots, and none is left over", () => {
+  const discovered = JSON.parse(readFileSync(join(VISUALS, "routes", "discovered.json"), "utf8"));
+  const settings = discovered.flows.find((flow) => flow.id === "settings");
+  assert.ok(settings && settings.steps.length >= 10, "the Settings walkthrough is discovered");
+  const images = new Set(listImages());
+  for (const flow of discovered.flows) for (const step of flow.steps) for (const theme of step.themes) assert.ok(images.has(`routes/${flow.id}/${step.id}.${theme}.webp`), `${flow.id}/${step.id}.${theme}`);
+  for (const path of images) if (path.startsWith("routes/")) assert.ok(isListed(path), `${path} is not in discovered.json`);
+  assert.equal(discoveredScreens("agent-chat/thread.dark.webp"), undefined);
+  assert.equal(listImages(".png").length, 0, "no uncompressed PNG is committed");
 });

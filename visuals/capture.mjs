@@ -2,7 +2,9 @@
 // Captures the walkthrough screenshots of one T3 Code release (`pnpm run capture`):
 //
 //   1. runs `everdoc capture`, which boots ./stage/stage.mjs at the release and writes 2880×1800 PNGs
-//      into each flow's capture.dir (deleting the committed WebP it replaces);
+//      into each flow's capture.dir (deleting the committed WebP it replaces); the "screens" flow
+//      discovers its screens from T3 Code's route table and writes them, with discovered.json, under
+//      visuals/routes/<walkthrough>/;
 //   2. recompresses each PNG to WebP, and keeps the committed WebP instead whenever the new one is
 //      visually identical (./stage/diff.mjs), so unchanged screens never produce a git diff;
 //   3. records the release, stage inputs, and image hashes in ./manifest.json, which the capture
@@ -13,11 +15,11 @@
 // `--version` defaults to the newest upstream stable tag. If the capture fails, the committed
 // screenshots are restored.
 import { spawnSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import sharp from "sharp";
 import { compareImages, PIXEL_THRESHOLD } from "./stage/diff.mjs";
-import { argValue, imageEntries, listImages, normalizeTag, readManifest, resolveStable, ROOT, stageHash, VISUALS, writeManifest } from "./stage/release.mjs";
+import { argValue, imageEntries, isListed, listImages, normalizeTag, readManifest, resolveStable, ROOT, stageHash, VISUALS, writeManifest } from "./stage/release.mjs";
 
 const version = argValue("version");
 const threshold = Number(argValue("threshold") ?? PIXEL_THRESHOLD);
@@ -26,8 +28,13 @@ const release = await resolveStable(version ? normalizeTag(version) : undefined)
 
 // everdoc capture deletes each committed WebP before writing its PNG; keep them to compare and restore.
 const committed = new Map(listImages().map((path) => [path, readFileSync(join(VISUALS, path))]));
+// A discovered route the new capture no longer lists (it now redirects, or the release removed it) stays deleted.
 const restore = () => {
-  for (const [path, data] of committed) if (!existsSync(join(VISUALS, path))) writeFileSync(join(VISUALS, path), data);
+  for (const [path, data] of committed) {
+    if (existsSync(join(VISUALS, path)) || !isListed(path)) continue;
+    mkdirSync(dirname(join(VISUALS, path)), { recursive: true });
+    writeFileSync(join(VISUALS, path), data);
+  }
   for (const png of capturedPngs()) rmSync(join(VISUALS, png));
 };
 
@@ -75,11 +82,9 @@ const total = Object.keys(images).length;
 const megabytes = Object.values(images).reduce((sum, image) => sum + image.bytes, 0) / 1024 / 1024;
 console.log(`Updated ${updated}/${total} images, ${unchanged} visually unchanged (${megabytes.toFixed(2)} MB total); manifest ${same ? "unchanged" : `now ${release.tag}`}`);
 
-/** PNGs everdoc capture left in the flow directories, relative to visuals/. */
+/** PNGs everdoc capture left in the flow directories (discovered walkthroughs included), relative to visuals/. */
 function capturedPngs() {
-  return readdirSync(VISUALS, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && entry.name !== "stage")
-    .flatMap(({ name }) => readdirSync(join(VISUALS, name)).filter((file) => file.endsWith(".png")).map((file) => `${name}/${file}`));
+  return listImages(".png");
 }
 
 function formatRatio(ratio) {

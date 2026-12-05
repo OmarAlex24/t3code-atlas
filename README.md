@@ -5,51 +5,51 @@
 > [!NOTE]
 > **Unofficial**, auto-generated living architecture atlas & channel reference for [`pingdotgg/t3code`](https://github.com/pingdotgg/t3code), powered by [Everdoc](https://github.com/OmarAlex24/everdoc). Not affiliated with or endorsed by the T3 Code maintainers. Nothing here is written by hand.
 
-**Live site: <https://t3code.omaralex.dev/>**
+**Live site: <https://t3code.everdoc.dev/>**
 
 T3 Code ships several nightlies a day across a desktop app, a web client, a mobile app, a server, and about 40 packages. This atlas keeps up on its own: every half hour a workflow checks for new `stable` and `nightly` tags and, when one appears, regenerates the whole site from source with a zero-LLM static-analysis pass. Every box, arrow, flag, and type links to the exact line it came from at a pinned commit.
 
 | | |
 | --- | --- |
-| [Stable overview](https://t3code.omaralex.dev/stable) · [Nightly overview](https://t3code.omaralex.dev/nightly) | system diagram, counts, key flows, and a **Start here** reading order through the dependency layers |
-| [**Walkthroughs**](https://t3code.omaralex.dev/stable/walkthroughs) | dark and light screenshot storyboards of the real T3 Code app (<kbd>←</kbd>/<kbd>→</kbd>, filmstrip, zoom), each step linked to its UI route and the RPC, schema, or CLI command behind it |
-| [**Insights**](https://t3code.omaralex.dev/stable/insights) | bug hotspots by file, workspace, and entity (fixes, reverts, fix-of-fix follow-ups), hidden co-change coupling, orphan contracts, and layer violations, from the last 2,000 commits |
-| [**Suggested rules**](https://t3code.omaralex.dev/stable/rules) | engineering rules derived from the code and its history, each with confidence and evidence, with one-click `AGENTS.md`, `SKILL.md`, and `.cursor/rules` exports |
-| [Architecture](https://t3code.omaralex.dev/stable/architecture) | swimlane diagram of clients, core runtimes, and shared code with bundled protocol edges (RPC, HTTP, IPC, MCP, process spawns); workspace and package diagrams, each workspace with its **blast radius** (what a change there reaches) |
-| [Flows](https://t3code.omaralex.dev/stable/flows) | step-through sequence diagrams with source permalinks; complete vs partial explained |
-| [RPC reference](https://t3code.omaralex.dev/stable/reference/rpc) | methods by namespace with input/output shapes; also CLI, [env vars grouped by prefix](https://t3code.omaralex.dev/stable/reference/env), HTTP, IPC, MCP, UI routes, processes, schemas |
-| [Changes](https://t3code.omaralex.dev/nightly/changes) | recent releases of each channel and commits since the previous one, by subsystem |
-| [**Compare stable…nightly**](https://t3code.omaralex.dev/compare/stable...nightly) | what's coming next: structural diff with breaking changes flagged and release notes by scope |
+| [Stable overview](https://t3code.everdoc.dev/stable) · [Nightly overview](https://t3code.everdoc.dev/nightly) | system diagram, counts, key flows, and a **Start here** reading order through the dependency layers |
+| [**Walkthroughs**](https://t3code.everdoc.dev/stable/walkthroughs) | dark and light screenshot storyboards of the real T3 Code app (<kbd>←</kbd>/<kbd>→</kbd>, filmstrip, zoom), each step linked to its UI route and the RPC, schema, or CLI command behind it |
+| [**Insights**](https://t3code.everdoc.dev/stable/insights) | bug hotspots by file, workspace, and entity (fixes, reverts, fix-of-fix follow-ups), hidden co-change coupling, orphan contracts, and layer violations, from the last 2,000 commits |
+| [**Suggested rules**](https://t3code.everdoc.dev/stable/rules) | engineering rules derived from the code and its history, each with confidence and evidence, with one-click `AGENTS.md`, `SKILL.md`, and `.cursor/rules` exports |
+| [Architecture](https://t3code.everdoc.dev/stable/architecture) | swimlane diagram of clients, core runtimes, and shared code with bundled protocol edges (RPC, HTTP, IPC, MCP, process spawns); workspace and package diagrams, each workspace with its **blast radius** (what a change there reaches) |
+| [Flows](https://t3code.everdoc.dev/stable/flows) | step-through sequence diagrams with source permalinks; complete vs partial explained |
+| [RPC reference](https://t3code.everdoc.dev/stable/reference/rpc) | methods by namespace with input/output shapes; also CLI, [env vars grouped by prefix](https://t3code.everdoc.dev/stable/reference/env), HTTP, IPC, MCP, UI routes, processes, schemas |
+| [Changes](https://t3code.everdoc.dev/nightly/changes) | recent releases of each channel and commits since the previous one, by subsystem |
+| [**Compare stable…nightly**](https://t3code.everdoc.dev/compare/stable...nightly) | what's coming next: structural diff with breaking changes flagged and release notes by scope |
 
 Press <kbd>⌘K</kbd> to search, <kbd>c</kbd> to flip between stable and nightly on the same page.
 
 ## For LLMs and agents
 
-- [`/llms.txt`](https://t3code.omaralex.dev/llms.txt): site index in the [llms.txt](https://llmstxt.org) format
-- [`/stable/llms-full.txt`](https://t3code.omaralex.dev/stable/llms-full.txt) · [`/nightly/llms-full.txt`](https://t3code.omaralex.dev/nightly/llms-full.txt): a whole channel in one Markdown file
-- [`/compare/stable...nightly.md`](https://t3code.omaralex.dev/compare/stable...nightly.md): the channel diff as Markdown
-- [`/stable/rules.md`](https://t3code.omaralex.dev/stable/rules.md) · [`/stable/skill.md`](https://t3code.omaralex.dev/stable/skill.md) · [`/stable/insights.md`](https://t3code.omaralex.dev/stable/insights.md): the suggested rules as an `AGENTS.md` section, as a `SKILL.md`, and the insights as Markdown, ready to drop into an agent's context
-- [`/everdoc.json`](https://t3code.omaralex.dev/everdoc.json): the site manifest (channels, pinned commits, comparisons)
-- Every page has a `.md` sibling, e.g. [`/stable/architecture.md`](https://t3code.omaralex.dev/stable/architecture.md), advertised in its `<head>` as `<link rel="alternate" type="text/markdown">` (Markdown for Agents), next to a clean `<link rel="canonical">` and an `og.png` social card
+- [`/llms.txt`](https://t3code.everdoc.dev/llms.txt): site index in the [llms.txt](https://llmstxt.org) format
+- [`/stable/llms-full.txt`](https://t3code.everdoc.dev/stable/llms-full.txt) · [`/nightly/llms-full.txt`](https://t3code.everdoc.dev/nightly/llms-full.txt): a whole channel in one Markdown file
+- [`/compare/stable...nightly.md`](https://t3code.everdoc.dev/compare/stable...nightly.md): the channel diff as Markdown
+- [`/stable/rules.md`](https://t3code.everdoc.dev/stable/rules.md) · [`/stable/skill.md`](https://t3code.everdoc.dev/stable/skill.md) · [`/stable/insights.md`](https://t3code.everdoc.dev/stable/insights.md): the suggested rules as an `AGENTS.md` section, as a `SKILL.md`, and the insights as Markdown, ready to drop into an agent's context
+- [`/everdoc.json`](https://t3code.everdoc.dev/everdoc.json): the site manifest (channels, pinned commits, comparisons)
+- Every page has a `.md` sibling, e.g. [`/stable/architecture.md`](https://t3code.everdoc.dev/stable/architecture.md), advertised in its `<head>` as `<link rel="alternate" type="text/markdown">` (Markdown for Agents), next to a clean `<link rel="canonical">` and an `og.png` social card
 
 Every page also answers `Accept: text/markdown` with its Markdown twin (`Vary: Accept`, plus a `Link` header to `llms.txt`):
 
 ```sh
-curl -i -H "Accept: text/markdown" https://t3code.omaralex.dev/stable/architecture
+curl -i -H "Accept: text/markdown" https://t3code.everdoc.dev/stable/architecture
 ```
 
-The site is a live MCP server over Streamable HTTP at **`https://t3code.omaralex.dev/mcp`** (default channel) and `https://t3code.omaralex.dev/<channel>/mcp`, with `search`, `get_entity`, `list_entities`, `find_usages`, `get_flow`, `diff_channels`, `get_architecture`, `get_doc`, `get_hotspots`, `get_rules` (as JSON, `AGENTS.md`, `SKILL.md`, or Cursor rules), and `get_impact` (blast radius):
+The site is a live MCP server over Streamable HTTP at **`https://t3code.everdoc.dev/mcp`** (default channel) and `https://t3code.everdoc.dev/<channel>/mcp`, with `search`, `get_entity`, `list_entities`, `find_usages`, `get_flow`, `diff_channels`, `get_architecture`, `get_doc`, `get_hotspots`, `get_rules` (as JSON, `AGENTS.md`, `SKILL.md`, or Cursor rules), and `get_impact` (blast radius):
 
 ```sh
-claude mcp add --transport http t3code https://t3code.omaralex.dev/mcp
+claude mcp add --transport http t3code https://t3code.everdoc.dev/mcp
 ```
 
 ```jsonc
 // Claude Code, Cursor, or any MCP client with Streamable HTTP
-{ "mcpServers": { "t3code": { "type": "http", "url": "https://t3code.omaralex.dev/mcp" } } }
+{ "mcpServers": { "t3code": { "type": "http", "url": "https://t3code.everdoc.dev/mcp" } } }
 ```
 
-Or over stdio, backed by the same site: `everdoc mcp --remote https://t3code.omaralex.dev`.
+Or over stdio, backed by the same site: `everdoc mcp --remote https://t3code.everdoc.dev`.
 
 (`everdoc` is the Everdoc CLI; see [Run it locally](#run-it-locally).)
 
@@ -67,7 +67,7 @@ export default defineConfig({
   site: {
     title: "T3 Code Atlas",
     description: "Unofficial, auto-generated architecture atlas and reference for T3 Code.",
-    baseUrl: "https://t3code.omaralex.dev",
+    baseUrl: "https://t3code.everdoc.dev",
   },
   channels: {
     stable: { tag: /^v\d+\.\d+\.\d+$/, label: "Stable" },
@@ -101,14 +101,14 @@ No model writes the structure (`llm: { mode: "off" }`): the same two commits alw
 
 ## Visual walkthroughs
 
-[Three storyboards](https://t3code.omaralex.dev/stable/walkthroughs) (16 steps, each in dark and light) show the real T3 Code web app: [workspace and agent chat](https://t3code.omaralex.dev/stable/walkthroughs/agent-chat), a [settings tour](https://t3code.omaralex.dev/stable/walkthroughs/settings), and [pairing and remote environments](https://t3code.omaralex.dev/stable/walkthroughs/pairing). Every screen is a 1440×900 capture at 2x, recompressed to WebP (32 images, about 3 MB).
+[Four storyboards](https://t3code.everdoc.dev/stable/walkthroughs) (40 steps, each in dark and light) show the real T3 Code web app. Two are scripted stories: [workspace and agent chat](https://t3code.everdoc.dev/stable/walkthroughs/agent-chat) and [pairing and remote environments](https://t3code.everdoc.dev/stable/walkthroughs/pairing). The other two have no step list at all: Everdoc's route discovery reads the UI routes it extracted from `apps/web` and captured [every Settings screen](https://t3code.everdoc.dev/stable/walkthroughs/settings) (24) and [the other app screens](https://t3code.everdoc.dev/stable/walkthroughs/screens) (5) of T3 Code v0.1.14, skipping the 18 routes that need an ID, redirect elsewhere in the web app, or duplicate another screen ([`visuals/routes/discovered.json`](visuals/routes/discovered.json) lists them with the reason). A route T3 Code adds in a release is captured on the next run. Every screen is a 1440×900 capture at 2x, recompressed to WebP (80 images, about 6 MB).
 
 Nothing in them is mocked or drawn by hand:
 
 - [`visuals/stage/stage.mjs`](visuals/stage/stage.mjs) boots the published `t3` CLI at the newest stable release (or `--version <tag>`; the release last captured is in [`visuals/manifest.json`](visuals/manifest.json)) on a fresh data directory with a fictional repository ([`scenario.mjs`](visuals/stage/scenario.mjs)): a small TypeScript API with a few commits by made-up authors.
 - Its threads are real Claude turns through T3 Code's own Claude provider, played by the stand-in `claude` CLI from T3 Code's [launch-video skill](https://github.com/pingdotgg/t3code/tree/main/.agents/skills/launch-video) (fetched at the same tag). Its edits change files for real, so the work log, checkpoints, and diffs are T3 Code's own. No model runs and no API key is needed; Codex points at a binary that refuses to start, and telemetry is off.
 - Prompts are sent through the web client, so they are the user's own messages, and the server only listens once every thread has finished.
-- [`visuals/flows.ts`](visuals/flows.ts) lists the steps: the route each one shows, the clicks that get there, and the entity it links to in the atlas. `everdoc capture` replays them in a dark and a light browser and writes the PNGs into each flow's `capture.dir`; [`visuals/capture.mjs`](visuals/capture.mjs) drives it and recompresses them to WebP. The WebP files are committed, so the Pages build publishes them without a browser.
+- [`visuals/flows.ts`](visuals/flows.ts) lists the steps of the two stories (the route each one shows, the clicks that get there, and the entity it links to in the atlas) and, for everything else, a `discover: { from: "routes" }` flow: which app's routes, which to leave out, and how to sign in. `everdoc capture` replays the stories and visits every discovered route in a dark and a light browser (skipping blank, error, and redirected screens), and writes the PNGs into each flow's directory; [`visuals/capture.mjs`](visuals/capture.mjs) drives it and recompresses them to WebP. The WebP files and `discovered.json` are committed, so the Pages build publishes them without a browser.
 
 To capture them again (about five minutes; the first run also downloads the T3 Code runtime into `.cache/`):
 

@@ -10,6 +10,7 @@
 //
 // `route` names the screen each step shows (and links it to the UI route in the atlas); patterns
 // such as `/:environmentId/:threadId` label a step without navigating, so the steps click there.
+// The "screens" flow lists no steps at all: its walkthroughs come from the extracted route table.
 import type { VisualCaptureAction, VisualCaptureConfig, VisualCaptureStep, VisualFlowConfig } from "@everdoc/sdk";
 import manifest from "./manifest.json";
 
@@ -104,51 +105,30 @@ export const visualFlows: VisualFlowConfig[] = [
     ]),
   },
   {
-    id: "settings",
-    title: "Settings tour",
-    description: `Where T3 Code is configured: device preferences, themes, agent providers, keybindings, and worktree policy. Captured from T3 Code ${T3_VERSION}.`,
-    capture: capture("visuals/settings", [
-      {
-        id: "general",
-        title: "General",
-        caption: "Notifications, sidebar grouping and order, and confirmations. Device preferences apply to this browser; project and environment settings sync through the server.",
-        route: "/settings/general",
-        linkedEntity: "schema:ClientSettingsSchema",
-        ...paired(...openSettings(), waitFor(':text-is("Notifications")')),
-      },
-      {
-        id: "appearance",
-        title: "Appearance",
-        caption: "System, light, or dark, a gallery of paired light/dark themes (or your own), and contrast and glass controls.",
-        route: "/settings/appearance",
-        linkedEntity: "cli-command:t3:theme",
-        actions: [pause(1000)],
-      },
-      {
-        id: "providers",
-        title: "Agent providers",
-        caption: "Each coding agent is a provider instance with its own binary, config directory, and launch arguments. Here only Claude is enabled.",
-        route: "/settings/providers",
-        linkedEntity: "rpc:server.updateProvider",
-        actions: [pause(800), click('button[aria-label="Select Claude"]'), pause(500), press("Home"), pause(800)],
-      },
-      {
-        id: "keybindings",
-        title: "Keybindings",
-        caption: "Every command can be rebound, with `when` conditions such as terminal focus; the rules live in keybindings.json.",
-        route: "/settings/keybindings",
-        linkedEntity: "schema:KeybindingsConfig",
-        actions: [pause(1000)],
-      },
-      {
-        id: "worktrees",
-        title: "Worktrees",
-        caption: "Where worktrees are created, how their branches are named, and when they are cleaned up after threads are deleted or merged.",
-        route: "/settings/worktrees",
-        linkedEntity: "rpc:vcs.removeWorktree",
-        actions: [pause(1000)],
-      },
-    ]),
+    // No step list: `everdoc capture` reads the UI routes Everdoc extracted from apps/web (the
+    // stable channel's route table), visits every static one, skips the ones that redirect or don't
+    // render in the web app, and groups the rest by first segment (every /settings/* screen becomes
+    // the "Settings" walkthrough). A route T3 Code adds in a release shows up on the next capture.
+    id: "screens",
+    title: "App screens",
+    description: `Every other static screen in T3 Code's route table, discovered and captured automatically. Captured from T3 Code ${T3_VERSION}.`,
+    discover: {
+      from: "routes",
+      workspaces: ["apps/web"],
+      // The pairing walkthrough covers /pair; /guest, /approve-agent, and /connect-agent need a one-time
+      // token in the URL, and /new is a deep-link handler that needs a ?prompt= to show anything.
+      exclude: ["/pair", "/guest", "/approve-agent", "/connect-agent", "/new"],
+      // Signed-out redirects land on /pair; the root screen is the agent-chat walkthrough's draft.
+      skipIfUrlMatches: ["^/pair\\b"],
+      setup: { url: PAIR, actions: [waitFor(COMPOSER), pause(1200)] },
+      settleMs: 1200,
+      startCommand: "node visuals/stage/stage.mjs",
+      readyUrl: `${APP}/`,
+      readyTimeoutMs: 600_000,
+      viewport: { width: 1440, height: 900 },
+      themes: ["dark", "light"],
+      dir: "visuals/routes",
+    },
   },
   {
     id: "pairing",

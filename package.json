@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "description": "Unofficial, auto-generated living architecture atlas and channel reference for T3 Code (pingdotgg/t3code), powered by Everdoc",
-  "homepage": "https://t3code.omaralex.dev/",
+  "homepage": "https://t3code.everdoc.dev/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/OmarAlex24/t3code-atlas.git"
@@ -21,7 +21,7 @@
     "capture:check": "node visuals/stage/check.mjs",
     "doctor": "pnpm everdoc doctor dist/stable/snapshot.json dist/nightly/snapshot.json",
     "serve": "pnpm everdoc serve --dir dist",
-    "mcp": "pnpm everdoc mcp --remote https://t3code.omaralex.dev"
+    "mcp": "pnpm everdoc mcp --remote https://t3code.everdoc.dev"
   },
   "packageManager": "pnpm@10.34.5",
   "devDependencies": {

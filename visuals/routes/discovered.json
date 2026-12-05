@@ -1,0 +1,436 @@
+{
+  "version": 1,
+  "flow": "screens",
+  "source": {
+    "channel": "stable",
+    "commit": "c0eed7328db2609e5a535be704e90638aef1c111",
+    "ref": "v0.1.14"
+  },
+  "flows": [
+    {
+      "id": "settings",
+      "title": "Settings",
+      "description": "Every Settings screen in the app's route table under /settings, discovered and captured automatically by everdoc capture.",
+      "steps": [
+        {
+          "id": "about",
+          "title": "About",
+          "caption": "The /settings/about screen, defined in apps/web/src/routes/_chat.settings.about.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/about",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/about",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "access",
+          "title": "Access",
+          "caption": "The /settings/access screen, defined in apps/web/src/routes/_chat.settings.access.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/access",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/access",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "appearance",
+          "title": "Appearance",
+          "caption": "The /settings/appearance screen, defined in apps/web/src/routes/_chat.settings.appearance.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/appearance",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/appearance",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "archived",
+          "title": "Archived",
+          "caption": "The /settings/archived screen, defined in apps/web/src/routes/_chat.settings.archived.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/archived",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/archived",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "browser",
+          "title": "Browser",
+          "caption": "The /settings/browser screen, defined in apps/web/src/routes/_chat.settings.browser.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/browser",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/browser",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "chat",
+          "title": "Chat",
+          "caption": "The /settings/chat screen, defined in apps/web/src/routes/_chat.settings.chat.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/chat",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/chat",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "connections",
+          "title": "Connections",
+          "caption": "The /settings/connections screen, defined in apps/web/src/routes/_chat.settings.connections.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/connections",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/connections",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "devices",
+          "title": "Devices",
+          "caption": "The /settings/devices screen, defined in apps/web/src/routes/_chat.settings.devices.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/devices",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/devices",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "diagnostics",
+          "title": "Diagnostics",
+          "caption": "The /settings/diagnostics screen, defined in apps/web/src/routes/_chat.settings.diagnostics.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/diagnostics",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/diagnostics",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "diffs",
+          "title": "Diffs",
+          "caption": "The /settings/diffs screen, defined in apps/web/src/routes/_chat.settings.diffs.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/diffs",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/diffs",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "general",
+          "title": "General",
+          "caption": "The /settings/general screen, defined in apps/web/src/routes/_chat.settings.general.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/general",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/general",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "keybindings",
+          "title": "Keybindings",
+          "caption": "The /settings/keybindings screen, defined in apps/web/src/routes/_chat.settings.keybindings.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/keybindings",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/keybindings",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "labs",
+          "title": "Labs",
+          "caption": "The /settings/labs screen, defined in apps/web/src/routes/_chat.settings.labs.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/labs",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/labs",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "maintenance",
+          "title": "Maintenance",
+          "caption": "The /settings/maintenance screen, defined in apps/web/src/routes/_chat.settings.maintenance.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/maintenance",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/maintenance",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "open-source-licenses",
+          "title": "Open source licenses",
+          "caption": "The /settings/open-source-licenses screen, defined in apps/web/src/routes/_chat.settings.open-source-licenses.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/open-source-licenses",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/open-source-licenses",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "projects",
+          "title": "Projects",
+          "caption": "The /settings/projects screen, defined in apps/web/src/routes/_chat.settings.projects.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/projects",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/projects",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "providers",
+          "title": "Providers",
+          "caption": "The /settings/providers screen, defined in apps/web/src/routes/_chat.settings.providers.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/providers",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/providers",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "scheduled-tasks",
+          "title": "Scheduled tasks",
+          "caption": "The /settings/scheduled-tasks screen, defined in apps/web/src/routes/_chat.settings.scheduled-tasks.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/scheduled-tasks",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/scheduled-tasks",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "snap-shot",
+          "title": "Snap shot",
+          "caption": "The /settings/snap-shot screen, defined in apps/web/src/routes/_chat.settings.snap-shot.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/snap-shot",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/snap-shot",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "source-control",
+          "title": "Source control",
+          "caption": "The /settings/source-control screen, defined in apps/web/src/routes/_chat.settings.source-control.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/source-control",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/source-control",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "threads",
+          "title": "Threads",
+          "caption": "The /settings/threads screen, defined in apps/web/src/routes/_chat.settings.threads.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/threads",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/threads",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "tools",
+          "title": "Tools",
+          "caption": "The /settings/tools screen, defined in apps/web/src/routes/_chat.settings.tools.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/tools",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/tools",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "voice",
+          "title": "Voice",
+          "caption": "The /settings/voice screen, defined in apps/web/src/routes/_chat.settings.voice.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/voice",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/voice",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "worktrees",
+          "title": "Worktrees",
+          "caption": "The /settings/worktrees screen, defined in apps/web/src/routes/_chat.settings.worktrees.tsx. Discovered from the route table and captured automatically.",
+          "route": "/settings/worktrees",
+          "linkedEntity": "route:@t3tools/web:/_chat/settings/worktrees",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "screens",
+      "title": "App screens",
+      "description": "Every other static screen in T3 Code's route table, discovered and captured automatically. Captured from T3 Code 0.1.14.",
+      "steps": [
+        {
+          "id": "issues",
+          "title": "Issues",
+          "caption": "The /issues screen, defined in apps/web/src/routes/_chat.issues.tsx. Discovered from the route table and captured automatically.",
+          "route": "/issues",
+          "linkedEntity": "route:@t3tools/web:/_chat/issues",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "pull-requests",
+          "title": "Pull requests",
+          "caption": "The /pull-requests screen, defined in apps/web/src/routes/_chat.pull-requests.tsx. Discovered from the route table and captured automatically.",
+          "route": "/pull-requests",
+          "linkedEntity": "route:@t3tools/web:/_chat/pull-requests",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "usage",
+          "title": "Usage",
+          "caption": "The /usage screen, defined in apps/web/src/routes/_chat.usage.tsx. Discovered from the route table and captured automatically.",
+          "route": "/usage",
+          "linkedEntity": "route:@t3tools/web:/_chat/usage",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "welcome",
+          "title": "Welcome",
+          "caption": "The /welcome screen, defined in apps/web/src/routes/welcome.tsx. Discovered from the route table and captured automatically.",
+          "route": "/welcome",
+          "linkedEntity": "route:@t3tools/web:/welcome",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "workflows",
+          "title": "Workflows",
+          "caption": "The /workflows screen, defined in apps/web/src/routes/_chat.workflows.tsx. Discovered from the route table and captured automatically.",
+          "route": "/workflows",
+          "linkedEntity": "route:@t3tools/web:/_chat/workflows",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "route": "/",
+      "reason": "duplicate",
+      "detail": "route:@t3tools/web:/_chat"
+    },
+    {
+      "route": "/",
+      "reason": "redirect",
+      "detail": "/draft/:id"
+    },
+    {
+      "route": "/:environmentId/:threadId",
+      "reason": "parameterized",
+      "detail": "no routeParams value for environmentId, threadId"
+    },
+    {
+      "route": "/approve-agent",
+      "reason": "excluded",
+      "detail": "/approve-agent"
+    },
+    {
+      "route": "/connect",
+      "reason": "redirect",
+      "detail": "/draft/:id"
+    },
+    {
+      "route": "/connect-agent",
+      "reason": "excluded",
+      "detail": "/connect-agent"
+    },
+    {
+      "route": "/draft/:draftId",
+      "reason": "parameterized",
+      "detail": "no routeParams value for draftId"
+    },
+    {
+      "route": "/guest",
+      "reason": "excluded",
+      "detail": "/guest"
+    },
+    {
+      "route": "/linked/:viaEnvironmentId/:linkedEnvironmentId/:linkedThreadId",
+      "reason": "parameterized",
+      "detail": "no routeParams value for viaEnvironmentId, linkedEnvironmentId, linkedThreadId"
+    },
+    {
+      "route": "/new",
+      "reason": "excluded",
+      "detail": "/new"
+    },
+    {
+      "route": "/pair",
+      "reason": "excluded",
+      "detail": "/pair"
+    },
+    {
+      "route": "/projects/:projectKey",
+      "reason": "parameterized",
+      "detail": "no routeParams value for projectKey"
+    },
+    {
+      "route": "/settings",
+      "reason": "redirect",
+      "detail": "/settings/general"
+    },
+    {
+      "route": "/settings/beta",
+      "reason": "redirect",
+      "detail": "/settings/labs"
+    },
+    {
+      "route": "/settings/integrations",
+      "reason": "redirect",
+      "detail": "/settings/browser"
+    },
+    {
+      "route": "/settings/secrets",
+      "reason": "redirect",
+      "detail": "/settings/general"
+    },
+    {
+      "route": "/settings/storage",
+      "reason": "redirect",
+      "detail": "/settings/maintenance"
+    },
+    {
+      "route": "/threads/:environmentId/:threadId",
+      "reason": "parameterized",
+      "detail": "no routeParams value for environmentId, threadId"
+    }
+  ]
+}

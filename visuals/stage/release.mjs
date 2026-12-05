@@ -85,12 +85,40 @@ export function writeManifest(manifest) {
   writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
 }
 
-/** Every committed screenshot: `<flow>/<step>.<theme>.webp`, relative to visuals/, sorted. */
-export function listImages() {
-  return readdirSync(VISUALS, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && entry.name !== "stage")
-    .flatMap(({ name }) => readdirSync(join(VISUALS, name)).filter((file) => file.endsWith(".webp")).map((file) => `${name}/${file}`))
-    .sort();
+/**
+ * Every committed screenshot, relative to visuals/, sorted: `<flow>/<step>.<theme>.webp` for scripted
+ * flows, `routes/<walkthrough>/<step>.<theme>.webp` for the walkthroughs `everdoc capture` discovers.
+ */
+export function listImages(extension = ".webp") {
+  const walk = (dir) =>
+    readdirSync(join(VISUALS, dir), { withFileTypes: true }).flatMap((entry) => {
+      const path = dir ? `${dir}/${entry.name}` : entry.name;
+      if (entry.isDirectory()) return path === "stage" ? [] : walk(path);
+      return dir && entry.name.endsWith(extension) ? [path] : [];
+    });
+  return walk("").sort();
+}
+
+/**
+ * Screenshots a discover flow's `discovered.json` lists, by path relative to visuals/ without the
+ * extension (`routes/settings/general.dark`), or undefined when `path` is not under such a flow.
+ */
+export function discoveredScreens(path) {
+  const parts = path.split("/");
+  for (let depth = parts.length - 2; depth >= 1; depth--) {
+    const dir = parts.slice(0, depth).join("/");
+    const file = join(VISUALS, dir, "discovered.json");
+    if (!existsSync(file)) continue;
+    const { flows } = JSON.parse(readFileSync(file, "utf8"));
+    return new Set(flows.flatMap((flow) => flow.steps.flatMap((step) => step.themes.map((theme) => `${dir}/${flow.id}/${step.id}.${theme}`))));
+  }
+  return undefined;
+}
+
+/** False for a screenshot of a discovered route that the latest capture no longer lists (skipped or gone). */
+export function isListed(path) {
+  const listed = discoveredScreens(path);
+  return !listed || listed.has(path.replace(/\.(?:webp|png)$/, ""));
 }
 
 /** `{ "<flow>/<file>.webp": { sha256, bytes } }` for the screenshots on disk. */
