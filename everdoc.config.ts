@@ -1,4 +1,4 @@
-import { defineConfig } from "@groundtruth/sdk";
+import { defineConfig } from "@everdoc/sdk";
 import { visualFlows } from "./visuals/flows.ts";
 
 export default defineConfig({
@@ -29,6 +29,6 @@ export default defineConfig({
   subsystems: { from: "commit-scope", alias: { "work-log": "client-runtime" } },
   flows: { maxKeyFlows: 12 },
   llm: { mode: "off" },
-  // Dark and light screenshot walkthroughs of the real app, captured with `grt capture`.
+  // Dark and light screenshot walkthroughs of the real app, captured with `everdoc capture`.
   visualFlows,
 });

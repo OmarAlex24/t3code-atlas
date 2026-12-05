@@ -3,7 +3,7 @@
 [![Docs](https://github.com/OmarAlex24/t3code-atlas/actions/workflows/docs.yml/badge.svg)](https://github.com/OmarAlex24/t3code-atlas/actions/workflows/docs.yml)
 
 > [!NOTE]
-> **Unofficial**, auto-generated living architecture atlas & channel reference for [`pingdotgg/t3code`](https://github.com/pingdotgg/t3code), powered by [Groundtruth](https://github.com/OmarAlex24/groundtruth). Not affiliated with or endorsed by the T3 Code maintainers. Nothing here is written by hand.
+> **Unofficial**, auto-generated living architecture atlas & channel reference for [`pingdotgg/t3code`](https://github.com/pingdotgg/t3code), powered by [Everdoc](https://github.com/OmarAlex24/everdoc). Not affiliated with or endorsed by the T3 Code maintainers. Nothing here is written by hand.
 
 **Live site: <https://omaralex24.github.io/t3code-atlas/>**
 
@@ -29,28 +29,29 @@ Press <kbd>⌘K</kbd> to search, <kbd>c</kbd> to flip between stable and nightly
 - [`/stable/llms-full.txt`](https://omaralex24.github.io/t3code-atlas/stable/llms-full.txt) · [`/nightly/llms-full.txt`](https://omaralex24.github.io/t3code-atlas/nightly/llms-full.txt): a whole channel in one Markdown file
 - [`/compare/stable...nightly.md`](https://omaralex24.github.io/t3code-atlas/compare/stable...nightly.md): the channel diff as Markdown
 - [`/stable/rules.md`](https://omaralex24.github.io/t3code-atlas/stable/rules.md) · [`/stable/skill.md`](https://omaralex24.github.io/t3code-atlas/stable/skill.md) · [`/stable/insights.md`](https://omaralex24.github.io/t3code-atlas/stable/insights.md): the suggested rules as an `AGENTS.md` section, as a `SKILL.md`, and the insights as Markdown, ready to drop into an agent's context
-- Every page has a `.md` sibling, e.g. [`/stable/architecture.md`](https://omaralex24.github.io/t3code-atlas/stable/architecture.md)
+- [`/everdoc.json`](https://omaralex24.github.io/t3code-atlas/everdoc.json): the site manifest (channels, pinned commits, comparisons)
+- Every page has a `.md` sibling, e.g. [`/stable/architecture.md`](https://omaralex24.github.io/t3code-atlas/stable/architecture.md), advertised in its `<head>` as `<link rel="alternate" type="text/markdown">` (Markdown for Agents), next to a clean `<link rel="canonical">` and an `og.png` social card
 
 MCP server (stdio) backed by the live site, with `search`, `get_entity`, `list_entities`, `find_usages`, `get_flow`, `diff_channels`, `get_architecture`, `get_doc`, `get_hotspots`, `get_rules` (as JSON, `AGENTS.md`, `SKILL.md`, or Cursor rules), and `get_impact` (blast radius):
 
 ```sh
-grt mcp --remote https://omaralex24.github.io/t3code-atlas
+everdoc mcp --remote https://omaralex24.github.io/t3code-atlas
 ```
 
 ```jsonc
 // Claude Code, Cursor, or any MCP client
-{ "mcpServers": { "t3code": { "command": "grt", "args": ["mcp", "--remote", "https://omaralex24.github.io/t3code-atlas"] } } }
+{ "mcpServers": { "t3code": { "command": "everdoc", "args": ["mcp", "--remote", "https://omaralex24.github.io/t3code-atlas"] } } }
 ```
 
-(`grt` is the Groundtruth CLI; see [Run it locally](#run-it-locally).)
+(`everdoc` is the Everdoc CLI; see [Run it locally](#run-it-locally).)
 
 ## The entire configuration
 
-This file, plus the walkthrough steps in [`visuals/flows.ts`](visuals/flows.ts), is everything specific to T3 Code. Groundtruth's generic extractors do the rest.
+This file, plus the walkthrough steps in [`visuals/flows.ts`](visuals/flows.ts), is everything specific to T3 Code. Everdoc's generic extractors do the rest.
 
 ```ts
-// groundtruth.config.ts
-import { defineConfig } from "@groundtruth/sdk";
+// everdoc.config.ts
+import { defineConfig } from "@everdoc/sdk";
 import { visualFlows } from "./visuals/flows.ts";
 
 export default defineConfig({
@@ -81,14 +82,14 @@ export default defineConfig({
   subsystems: { from: "commit-scope", alias: { "work-log": "client-runtime" } },
   flows: { maxKeyFlows: 12 },
   llm: { mode: "off" },
-  // Dark and light screenshot walkthroughs of the real app, captured with `grt capture`.
+  // Dark and light screenshot walkthroughs of the real app, captured with `everdoc capture`.
   visualFlows,
 });
 ```
 
 No model writes the structure (`llm: { mode: "off" }`): the same two commits always produce byte-identical snapshots.
 
-**Optional AI summaries.** Add an `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or `GEMINI_API_KEY` repository secret and set `llm: { mode: "surgical" }`: the next run adds a plain-English overview, one or two sentences per workspace and package family, a narrative per key flow, and a stable…nightly TL;DR, labeled `AI summary · cached`. They live in a `summaries.json` overlay (snapshots stay byte-identical), and each one is cached by a hash of what it describes, so later runs only pay for what changed. A cold run on T3 Code is 84 summaries, estimated at about 30k tokens (`grt summarize --dry-run`).
+**Optional AI summaries.** Add an `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or `GEMINI_API_KEY` repository secret and set `llm: { mode: "surgical" }`: the next run adds a plain-English overview, one or two sentences per workspace and package family, a narrative per key flow, and a stable…nightly TL;DR, labeled `AI summary · cached`. They live in a `summaries.json` overlay (snapshots stay byte-identical), and each one is cached by a hash of what it describes, so later runs only pay for what changed. A cold run on T3 Code is 84 summaries, estimated at about 30k tokens (`everdoc summarize --dry-run`).
 
 ## Visual walkthroughs
 
@@ -99,14 +100,14 @@ Nothing in them is mocked or drawn by hand:
 - [`visuals/stage/stage.mjs`](visuals/stage/stage.mjs) boots the published `t3` CLI at the newest stable release (or `--version <tag>`; the release last captured is in [`visuals/manifest.json`](visuals/manifest.json)) on a fresh data directory with a fictional repository ([`scenario.mjs`](visuals/stage/scenario.mjs)): a small TypeScript API with a few commits by made-up authors.
 - Its threads are real Claude turns through T3 Code's own Claude provider, played by the stand-in `claude` CLI from T3 Code's [launch-video skill](https://github.com/pingdotgg/t3code/tree/main/.agents/skills/launch-video) (fetched at the same tag). Its edits change files for real, so the work log, checkpoints, and diffs are T3 Code's own. No model runs and no API key is needed; Codex points at a binary that refuses to start, and telemetry is off.
 - Prompts are sent through the web client, so they are the user's own messages, and the server only listens once every thread has finished.
-- [`visuals/flows.ts`](visuals/flows.ts) lists the steps: the route each one shows, the clicks that get there, and the entity it links to in the atlas. `grt capture` replays them in a dark and a light browser and writes the PNGs into each flow's `capture.dir`; [`visuals/capture.mjs`](visuals/capture.mjs) drives it and recompresses them to WebP. The WebP files are committed, so the Pages build publishes them without a browser.
+- [`visuals/flows.ts`](visuals/flows.ts) lists the steps: the route each one shows, the clicks that get there, and the entity it links to in the atlas. `everdoc capture` replays them in a dark and a light browser and writes the PNGs into each flow's `capture.dir`; [`visuals/capture.mjs`](visuals/capture.mjs) drives it and recompresses them to WebP. The WebP files are committed, so the Pages build publishes them without a browser.
 
 To capture them again (about five minutes; the first run also downloads the T3 Code runtime into `.cache/`):
 
 ```sh
 pnpm install         # Playwright and sharp
-pnpm run setup       # Groundtruth, if you have not built it yet
-pnpm run capture     # grt capture at the newest stable release; or: pnpm run capture -- --version v0.1.13
+pnpm run setup       # Everdoc, if you have not built it yet
+pnpm run capture     # everdoc capture at the newest stable release; or: pnpm run capture -- --version v0.1.13
 ```
 
 ### Automatic recapture
@@ -122,8 +123,8 @@ The walkthrough descriptions ("Captured from T3 Code …") read the version from
 
 [`.github/workflows/docs.yml`](.github/workflows/docs.yml) runs at :07 and :37 past every hour, on every push to `main`, and on demand (with a `force` input):
 
-1. **`check`** (a few seconds): `git ls-remote` resolves the newest `stable` and `nightly` tags of T3 Code and Groundtruth's `HEAD`, hashes them with this config and the committed screenshots, and looks the hash up in the Actions cache. If that exact combination was already deployed, the run stops here.
-2. **`build`**: checks out Groundtruth, builds it, restores the fact cache (per-file analysis keyed by git blob SHA, so unchanged files are never re-analyzed), runs `grt build --config groundtruth.config.ts --base /t3code-atlas/ --out dist`, validates both snapshots with `grt doctor`, and uploads `dist` as the Pages artifact.
+1. **`check`** (a few seconds): `git ls-remote` resolves the newest `stable` and `nightly` tags of T3 Code and Everdoc's `HEAD`, hashes them with this config and the committed screenshots, and looks the hash up in the Actions cache. If that exact combination was already deployed, the run stops here.
+2. **`build`**: runs Everdoc's GitHub Action (`uses: OmarAlex24/everdoc@main`), which builds the CLI, restores the fact cache in `.everdoc/cache` (per-file analysis keyed by git blob SHA, so unchanged files are never re-analyzed), and runs `everdoc build` with `everdoc.config.ts`. It then validates both snapshots with `everdoc doctor` and uploads `dist` as the Pages artifact.
 3. **`deploy`**: publishes to GitHub Pages with `actions/deploy-pages`. No secrets needed (the build passes the optional LLM keys above only if they exist).
 
 ## Run it locally
@@ -131,7 +132,7 @@ The walkthrough descriptions ("Captured from T3 Code …") read the version from
 Requires Node.js 22+, pnpm 10, and git.
 
 ```sh
-pnpm run setup    # clone and build Groundtruth into .groundtruth-fw/
+pnpm run setup    # clone and build Everdoc into .everdoc-fw/
 pnpm run build    # extract both channels, diff them, render the site into dist/
 pnpm run doctor   # validate the snapshots and print extractor coverage
 pnpm run serve    # http://127.0.0.1:4321/t3code-atlas/ (with MCP at /t3code-atlas/mcp)
@@ -139,14 +140,14 @@ pnpm run capture  # re-capture the walkthrough screenshots (see Visual walkthrou
 pnpm run mcp      # MCP over stdio, backed by the live site
 ```
 
-To use `grt` directly: `alias grt="node $PWD/.groundtruth-fw/packages/cli/bin/grt.js"`.
+To use `everdoc` directly: `alias everdoc="node $PWD/.everdoc-fw/packages/cli/bin/everdoc.js"`.
 
 ### Deploying to Cloudflare Pages instead
 
 GitHub Pages only serves static files. On Cloudflare Pages, the same build also serves a live MCP endpoint at `/mcp` (the build writes a `_worker.js` for it). Build at the root and deploy with Wrangler, for example from a workflow step with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` set:
 
 ```sh
-grt build --config groundtruth.config.ts --base / --site-url https://t3code-atlas.pages.dev --out dist
+everdoc build --base / --site-url https://t3code-atlas.pages.dev --out dist
 npx wrangler pages deploy dist --project-name t3code-atlas
 ```
 

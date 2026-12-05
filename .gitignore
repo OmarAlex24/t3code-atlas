@@ -1,7 +1,7 @@
 node_modules/
 dist/
-.gt/
-.groundtruth-fw
+.everdoc/
+.everdoc-fw/
 .cache/
 *.log
 .DS_Store

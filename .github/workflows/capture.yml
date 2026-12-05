@@ -32,7 +32,7 @@ defaults:
     shell: bash
 
 env:
-  GROUNDTRUTH: OmarAlex24/groundtruth
+  EVERDOC: OmarAlex24/everdoc
 
 jobs:
   check:
@@ -60,11 +60,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check out Groundtruth
+      - name: Check out Everdoc
         uses: actions/checkout@v4
         with:
-          repository: ${{ env.GROUNDTRUTH }}
-          path: .groundtruth-fw
+          repository: ${{ env.EVERDOC }}
+          path: .everdoc-fw
 
       - uses: pnpm/action-setup@v4
 
@@ -74,13 +74,13 @@ jobs:
           cache: pnpm
           cache-dependency-path: |
             pnpm-lock.yaml
-            .groundtruth-fw/pnpm-lock.yaml
+            .everdoc-fw/pnpm-lock.yaml
 
       - name: Install
         run: |
           pnpm install --frozen-lockfile
-          pnpm -C .groundtruth-fw install --frozen-lockfile
-          pnpm -C .groundtruth-fw build
+          pnpm -C .everdoc-fw install --frozen-lockfile
+          pnpm -C .everdoc-fw build
           pnpm exec playwright install --with-deps chromium
 
       - name: Cache the T3 Code runtime

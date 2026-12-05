@@ -1,8 +1,8 @@
-// Screenshot walkthroughs of the real T3 Code web app, captured by `grt capture`.
+// Screenshot walkthroughs of the real T3 Code web app, captured by `everdoc capture`.
 //
 // Each flow boots ./stage/stage.mjs: the published `t3` CLI at a stable release on a fictional
 // workspace with threads played by T3 Code's own stand-in Claude CLI, so no model or API key is
-// involved. `grt capture` replays the steps in dark and light at 1440×900 (2x) and writes the PNGs
+// involved. `everdoc capture` replays the steps in dark and light at 1440×900 (2x) and writes the PNGs
 // into `capture.dir`; `node visuals/capture.mjs` drives it, recompresses them to WebP (what's
 // committed), and records the release in ./manifest.json.
 //
@@ -10,7 +10,7 @@
 //
 // `route` names the screen each step shows (and links it to the UI route in the atlas); patterns
 // such as `/:environmentId/:threadId` label a step without navigating, so the steps click there.
-import type { VisualCaptureAction, VisualCaptureConfig, VisualCaptureStep, VisualFlowConfig } from "@groundtruth/sdk";
+import type { VisualCaptureAction, VisualCaptureConfig, VisualCaptureStep, VisualFlowConfig } from "@everdoc/sdk";
 import manifest from "./manifest.json";
 
 /** The release the committed screenshots show, e.g. `0.1.13` (kept current by `pnpm run capture`). */

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Captures the walkthrough screenshots of one T3 Code release (`pnpm run capture`):
 //
-//   1. runs `grt capture`, which boots ./stage/stage.mjs at the release and writes 2880×1800 PNGs
+//   1. runs `everdoc capture`, which boots ./stage/stage.mjs at the release and writes 2880×1800 PNGs
 //      into each flow's capture.dir (deleting the committed WebP it replaces);
 //   2. recompresses each PNG to WebP, and keeps the committed WebP instead whenever the new one is
 //      visually identical (./stage/diff.mjs), so unchanged screens never produce a git diff;
@@ -24,7 +24,7 @@ const threshold = Number(argValue("threshold") ?? PIXEL_THRESHOLD);
 const quality = Number(argValue("quality") ?? 84);
 const release = await resolveStable(version ? normalizeTag(version) : undefined);
 
-// grt capture deletes each committed WebP before writing its PNG; keep them to compare and restore.
+// everdoc capture deletes each committed WebP before writing its PNG; keep them to compare and restore.
 const committed = new Map(listImages().map((path) => [path, readFileSync(join(VISUALS, path))]));
 const restore = () => {
   for (const [path, data] of committed) if (!existsSync(join(VISUALS, path))) writeFileSync(join(VISUALS, path), data);
@@ -32,14 +32,14 @@ const restore = () => {
 };
 
 console.log(`capture: T3 Code ${release.tag} (${release.commit.slice(0, 12)})`);
-const grt = spawnSync("pnpm", ["grt", "capture", "--config", "groundtruth.config.ts"], {
+const everdoc = spawnSync("pnpm", ["everdoc", "capture", "--config", "everdoc.config.ts"], {
   cwd: ROOT,
   stdio: "inherit",
   env: { ...process.env, T3_CAPTURE_VERSION: release.tag },
 });
-if (grt.status !== 0) {
+if (everdoc.status !== 0) {
   restore();
-  console.error(`capture: grt capture failed (exit ${grt.status ?? grt.signal}); the committed screenshots are unchanged`);
+  console.error(`capture: everdoc capture failed (exit ${everdoc.status ?? everdoc.signal}); the committed screenshots are unchanged`);
   process.exit(1);
 }
 
@@ -75,7 +75,7 @@ const total = Object.keys(images).length;
 const megabytes = Object.values(images).reduce((sum, image) => sum + image.bytes, 0) / 1024 / 1024;
 console.log(`Updated ${updated}/${total} images, ${unchanged} visually unchanged (${megabytes.toFixed(2)} MB total); manifest ${same ? "unchanged" : `now ${release.tag}`}`);
 
-/** PNGs grt capture left in the flow directories, relative to visuals/. */
+/** PNGs everdoc capture left in the flow directories, relative to visuals/. */
 function capturedPngs() {
   return readdirSync(VISUALS, { withFileTypes: true })
     .filter((entry) => entry.isDirectory() && entry.name !== "stage")

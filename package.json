@@ -2,7 +2,7 @@
   "name": "t3code-atlas",
   "version": "0.0.0",
   "private": true,
-  "description": "Unofficial, auto-generated living architecture atlas and channel reference for T3 Code (pingdotgg/t3code), powered by Groundtruth",
+  "description": "Unofficial, auto-generated living architecture atlas and channel reference for T3 Code (pingdotgg/t3code), powered by Everdoc",
   "homepage": "https://omaralex24.github.io/t3code-atlas/",
   "repository": {
     "type": "git",
@@ -14,14 +14,14 @@
     "node": ">=22"
   },
   "scripts": {
-    "setup": "git clone --depth 1 https://github.com/OmarAlex24/groundtruth.git .groundtruth-fw && pnpm -C .groundtruth-fw install --frozen-lockfile && pnpm -C .groundtruth-fw build",
-    "grt": "node .groundtruth-fw/packages/cli/bin/grt.js",
-    "build": "pnpm grt build --config groundtruth.config.ts --base /t3code-atlas/ --out dist",
+    "setup": "git clone --depth 1 https://github.com/OmarAlex24/everdoc.git .everdoc-fw && pnpm -C .everdoc-fw install --frozen-lockfile && pnpm -C .everdoc-fw build",
+    "everdoc": "node .everdoc-fw/packages/cli/bin/everdoc.js",
+    "build": "pnpm everdoc build",
     "capture": "node visuals/capture.mjs",
     "capture:check": "node visuals/stage/check.mjs",
-    "doctor": "pnpm grt doctor dist/stable/snapshot.json dist/nightly/snapshot.json",
-    "serve": "pnpm grt serve --dir dist --base /t3code-atlas/",
-    "mcp": "pnpm grt mcp --remote https://omaralex24.github.io/t3code-atlas"
+    "doctor": "pnpm everdoc doctor dist/stable/snapshot.json dist/nightly/snapshot.json",
+    "serve": "pnpm everdoc serve --dir dist --base /t3code-atlas/",
+    "mcp": "pnpm everdoc mcp --remote https://omaralex24.github.io/t3code-atlas"
   },
   "packageManager": "pnpm@10.34.5",
   "devDependencies": {

@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Stages the real T3 Code for `grt capture`: the published `t3` CLI at a stable release, a fresh
+// Stages the real T3 Code for `everdoc capture`: the published `t3` CLI at a stable release, a fresh
 // data directory, the fictional workspace in ./scenario.mjs, and threads played by T3 Code's own
 // stand-in Claude CLI (fake-claude.mjs from its launch-video skill, fetched at the same tag),
-// so no model or API key is involved. Keeps running until terminated (grt capture stops it).
+// so no model or API key is involved. Keeps running until terminated (everdoc capture stops it).
 //
 //   http://127.0.0.1:$T3_CAPTURE_PORT        the T3 Code server and web client (readyUrl)
 //   http://127.0.0.1:$T3_CAPTURE_PORT+1/     pairs the browser that opens it, then lands on /
 //
 // The server binds its port only once every thread has finished, so readyUrl answering means
-// the workspace is ready. Pairing tokens are one-time, and grt capture opens one browser
+// the workspace is ready. Pairing tokens are one-time, and everdoc capture opens one browser
 // context per theme, so each visit to the pairing helper mints a fresh token.
 //
 // The release is `--version <tag>`, else $T3_CAPTURE_VERSION (set by `pnpm run capture`), else the
@@ -178,7 +178,7 @@ async function startServer(port) {
   };
 }
 
-const pairingUrl = async (port) => `http://127.0.0.1:${port}/pair#token=${JSON.parse(await t3("auth", "pairing", "create", "--ttl", "10m", "--label", "grt capture", "--json")).credential}`;
+const pairingUrl = async (port) => `http://127.0.0.1:${port}/pair#token=${JSON.parse(await t3("auth", "pairing", "create", "--ttl", "10m", "--label", "everdoc capture", "--json")).credential}`;
 
 log(`t3@${T3_VERSION}: seeding ${PROJECT} on :${STAGING_PORT}`);
 const seeding = await startServer(STAGING_PORT);
@@ -187,7 +187,7 @@ await t3("project", "add", workspace, "--title", PROJECT);
 // would attribute it to an agent). Opening every finished thread marks it seen on the server,
 // so later screenshots (in either theme) never change what the sidebar shows.
 const { chromium } = await import("playwright");
-const browser = await chromium.launch(process.env.GROUNDTRUTH_CHROMIUM ? { executablePath: process.env.GROUNDTRUTH_CHROMIUM } : {}).catch(() => chromium.launch({ channel: "chrome" }));
+const browser = await chromium.launch(process.env.EVERDOC_CHROMIUM ? { executablePath: process.env.EVERDOC_CHROMIUM } : {}).catch(() => chromium.launch({ channel: "chrome" }));
 try {
   const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
   const composer = page.locator('[data-testid="composer-editor"]');
@@ -211,7 +211,7 @@ try {
 await seeding.stop();
 
 // 3. Serve on the capture port, plus the pairing helper. The server answers HTTP a moment before
-// it reports ready, and grt capture opens the helper as soon as readyUrl answers, so the helper
+// it reports ready, and everdoc capture opens the helper as soon as readyUrl answers, so the helper
 // listens first and waits for the server before minting a token.
 const capturing = startServer(PORT);
 createServer((request, response) => {

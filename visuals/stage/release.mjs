@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
 export const UPSTREAM = "https://github.com/pingdotgg/t3code.git";
-/** The stable channel in groundtruth.config.ts. */
+/** The stable channel in everdoc.config.ts. */
 export const STABLE_TAG = /^v\d+\.\d+\.\d+$/;
 /** Upstream paths whose changes can show up in the screenshots. */
 export const UI_PATHS = ["apps/web/", "packages/client-runtime/"];
