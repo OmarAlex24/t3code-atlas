@@ -6,7 +6,7 @@ export default defineConfig({
   site: {
     title: "T3 Code Atlas",
     description: "Unofficial, auto-generated architecture atlas and reference for T3 Code.",
-    baseUrl: "https://omaralex24.github.io/t3code-atlas",
+    baseUrl: "https://t3code.omaralex.dev",
   },
   channels: {
     stable: { tag: /^v\d+\.\d+\.\d+$/, label: "Stable" },

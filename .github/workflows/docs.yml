@@ -19,11 +19,9 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: cloudflare-pages
   cancel-in-progress: false
 
 defaults:
@@ -101,6 +99,9 @@ jobs:
     if: needs.check.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    environment:
+      name: cloudflare-pages
+      url: https://t3code.omaralex.dev
     steps:
       - uses: actions/checkout@v4
 
@@ -124,21 +125,15 @@ jobs:
           OUT: ${{ steps.everdoc.outputs.out-dir }}
         run: node "$EVERDOC_BIN" doctor "$OUT/stable/snapshot.json" "$OUT/nightly/snapshot.json" | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - uses: actions/upload-pages-artifact@v3
+      # Deploys `dist` (static files plus the `_worker.js` that serves `/mcp`, `/<channel>/mcp`, and
+      # `Accept: text/markdown`) to the Cloudflare Pages production branch.
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
         with:
-          path: ${{ steps.everdoc.outputs.out-dir }}
-
-  deploy:
-    needs: [check, build]
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: pages deploy ${{ steps.everdoc.outputs.out-dir }} --project-name=t3code-atlas --branch=main --commit-hash=${{ github.sha }}
 
       # Recorded only after a successful deploy, so a failed deploy is retried on the next run.
       - name: Mark as built
