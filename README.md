@@ -11,10 +11,11 @@ T3 Code ships several nightlies a day across a desktop app, a web client, a mobi
 
 | | |
 | --- | --- |
-| [Stable overview](https://omaralex24.github.io/t3code-atlas/stable) · [Nightly overview](https://omaralex24.github.io/t3code-atlas/nightly) | system map, counts, key flows |
-| [Architecture](https://omaralex24.github.io/t3code-atlas/stable/architecture) | apps, packages, runtimes, and protocol edges (RPC, HTTP, IPC, MCP, process spawns) |
-| [Flows](https://omaralex24.github.io/t3code-atlas/stable/flows) | step-through sequence diagrams with source permalinks |
-| [RPC reference](https://omaralex24.github.io/t3code-atlas/stable/reference/rpc) | methods by namespace with input/output shapes; also CLI, env, HTTP, IPC, MCP, UI routes, schemas |
+| [Stable overview](https://omaralex24.github.io/t3code-atlas/stable) · [Nightly overview](https://omaralex24.github.io/t3code-atlas/nightly) | system diagram, counts, key flows |
+| [Architecture](https://omaralex24.github.io/t3code-atlas/stable/architecture) | swimlane diagram of clients, core runtimes, and shared code with bundled protocol edges (RPC, HTTP, IPC, MCP, process spawns); workspace and package diagrams |
+| [Flows](https://omaralex24.github.io/t3code-atlas/stable/flows) | step-through sequence diagrams with source permalinks; complete vs partial explained |
+| [RPC reference](https://omaralex24.github.io/t3code-atlas/stable/reference/rpc) | methods by namespace with input/output shapes; also CLI, [env vars grouped by prefix](https://omaralex24.github.io/t3code-atlas/stable/reference/env), HTTP, IPC, MCP, UI routes, processes, schemas |
+| [Changes](https://omaralex24.github.io/t3code-atlas/nightly/changes) | recent releases of each channel and commits since the previous one, by subsystem |
 | [**Compare stable…nightly**](https://omaralex24.github.io/t3code-atlas/compare/stable...nightly) | what's coming next: structural diff with breaking changes flagged and release notes by scope |
 
 Press <kbd>⌘K</kbd> to search, <kbd>c</kbd> to flip between stable and nightly on the same page.
@@ -80,13 +81,15 @@ export default defineConfig({
 
 No model writes the structure (`llm: { mode: "off" }`): the same two commits always produce byte-identical snapshots.
 
+**Optional AI summaries.** Add an `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or `GEMINI_API_KEY` repository secret and set `llm: { mode: "surgical" }`: the next run adds a plain-English overview, one or two sentences per workspace and package family, a narrative per key flow, and a stable…nightly TL;DR, labeled `AI summary · cached`. They live in a `summaries.json` overlay (snapshots stay byte-identical), and each one is cached by a hash of what it describes, so later runs only pay for what changed. A cold run on T3 Code is 84 summaries, estimated at about 30k tokens (`grt summarize --dry-run`).
+
 ## How it regenerates
 
 [`.github/workflows/docs.yml`](.github/workflows/docs.yml) runs at :07 and :37 past every hour, on every push to `main`, and on demand (with a `force` input):
 
 1. **`check`** (a few seconds): `git ls-remote` resolves the newest `stable` and `nightly` tags of T3 Code and Groundtruth's `HEAD`, hashes them with this config, and looks the hash up in the Actions cache. If that exact combination was already deployed, the run stops here.
 2. **`build`**: checks out Groundtruth, builds it, restores the fact cache (per-file analysis keyed by git blob SHA, so unchanged files are never re-analyzed), runs `grt build --config groundtruth.config.ts --base /t3code-atlas/ --out dist`, validates both snapshots with `grt doctor`, and uploads `dist` as the Pages artifact.
-3. **`deploy`**: publishes to GitHub Pages with `actions/deploy-pages`. No secrets needed.
+3. **`deploy`**: publishes to GitHub Pages with `actions/deploy-pages`. No secrets needed (the build passes the optional LLM keys above only if they exist).
 
 ## Run it locally
 

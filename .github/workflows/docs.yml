@@ -137,7 +137,14 @@ jobs:
           key: gt-facts-${{ needs.check.outputs.key }}
           restore-keys: gt-facts-
 
+      # Optional AI summaries: used only with `llm: { mode: "surgical" }` in groundtruth.config.ts.
+      # Unset secrets arrive as empty strings, which Groundtruth treats as absent (summaries skipped).
+      # Summaries are cached by content hash in .gt/cache, so unchanged code costs no tokens.
       - name: Build the atlas
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: grt build --config groundtruth.config.ts --base /t3code-atlas/ --out dist
 
       - name: Validate snapshots
