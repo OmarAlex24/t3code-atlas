@@ -11,8 +11,11 @@ T3 Code ships several nightlies a day across a desktop app, a web client, a mobi
 
 | | |
 | --- | --- |
-| [Stable overview](https://omaralex24.github.io/t3code-atlas/stable) · [Nightly overview](https://omaralex24.github.io/t3code-atlas/nightly) | system diagram, counts, key flows |
-| [Architecture](https://omaralex24.github.io/t3code-atlas/stable/architecture) | swimlane diagram of clients, core runtimes, and shared code with bundled protocol edges (RPC, HTTP, IPC, MCP, process spawns); workspace and package diagrams |
+| [Stable overview](https://omaralex24.github.io/t3code-atlas/stable) · [Nightly overview](https://omaralex24.github.io/t3code-atlas/nightly) | system diagram, counts, key flows, and a **Start here** reading order through the dependency layers |
+| [**Walkthroughs**](https://omaralex24.github.io/t3code-atlas/stable/walkthroughs) | dark and light screenshot storyboards of the real T3 Code app (<kbd>←</kbd>/<kbd>→</kbd>, filmstrip, zoom), each step linked to its UI route and the RPC, schema, or CLI command behind it |
+| [**Insights**](https://omaralex24.github.io/t3code-atlas/stable/insights) | bug hotspots by file, workspace, and entity (fixes, reverts, fix-of-fix follow-ups), hidden co-change coupling, orphan contracts, and layer violations, from the last 2,000 commits |
+| [**Suggested rules**](https://omaralex24.github.io/t3code-atlas/stable/rules) | engineering rules derived from the code and its history, each with confidence and evidence, with one-click `AGENTS.md`, `SKILL.md`, and `.cursor/rules` exports |
+| [Architecture](https://omaralex24.github.io/t3code-atlas/stable/architecture) | swimlane diagram of clients, core runtimes, and shared code with bundled protocol edges (RPC, HTTP, IPC, MCP, process spawns); workspace and package diagrams, each workspace with its **blast radius** (what a change there reaches) |
 | [Flows](https://omaralex24.github.io/t3code-atlas/stable/flows) | step-through sequence diagrams with source permalinks; complete vs partial explained |
 | [RPC reference](https://omaralex24.github.io/t3code-atlas/stable/reference/rpc) | methods by namespace with input/output shapes; also CLI, [env vars grouped by prefix](https://omaralex24.github.io/t3code-atlas/stable/reference/env), HTTP, IPC, MCP, UI routes, processes, schemas |
 | [Changes](https://omaralex24.github.io/t3code-atlas/nightly/changes) | recent releases of each channel and commits since the previous one, by subsystem |
@@ -25,9 +28,10 @@ Press <kbd>⌘K</kbd> to search, <kbd>c</kbd> to flip between stable and nightly
 - [`/llms.txt`](https://omaralex24.github.io/t3code-atlas/llms.txt): site index in the [llms.txt](https://llmstxt.org) format
 - [`/stable/llms-full.txt`](https://omaralex24.github.io/t3code-atlas/stable/llms-full.txt) · [`/nightly/llms-full.txt`](https://omaralex24.github.io/t3code-atlas/nightly/llms-full.txt): a whole channel in one Markdown file
 - [`/compare/stable...nightly.md`](https://omaralex24.github.io/t3code-atlas/compare/stable...nightly.md): the channel diff as Markdown
+- [`/stable/rules.md`](https://omaralex24.github.io/t3code-atlas/stable/rules.md) · [`/stable/skill.md`](https://omaralex24.github.io/t3code-atlas/stable/skill.md) · [`/stable/insights.md`](https://omaralex24.github.io/t3code-atlas/stable/insights.md): the suggested rules as an `AGENTS.md` section, as a `SKILL.md`, and the insights as Markdown, ready to drop into an agent's context
 - Every page has a `.md` sibling, e.g. [`/stable/architecture.md`](https://omaralex24.github.io/t3code-atlas/stable/architecture.md)
 
-MCP server (stdio) backed by the live site, with `search`, `get_entity`, `list_entities`, `find_usages`, `get_flow`, `diff_channels`, `get_architecture`, and `get_doc`:
+MCP server (stdio) backed by the live site, with `search`, `get_entity`, `list_entities`, `find_usages`, `get_flow`, `diff_channels`, `get_architecture`, `get_doc`, `get_hotspots`, `get_rules` (as JSON, `AGENTS.md`, `SKILL.md`, or Cursor rules), and `get_impact` (blast radius):
 
 ```sh
 grt mcp --remote https://omaralex24.github.io/t3code-atlas
@@ -42,11 +46,12 @@ grt mcp --remote https://omaralex24.github.io/t3code-atlas
 
 ## The entire configuration
 
-This file is everything specific to T3 Code. Groundtruth's generic extractors do the rest.
+This file, plus the walkthrough steps in [`visuals/flows.ts`](visuals/flows.ts), is everything specific to T3 Code. Groundtruth's generic extractors do the rest.
 
 ```ts
 // groundtruth.config.ts
 import { defineConfig } from "@groundtruth/sdk";
+import { visualFlows } from "./visuals/flows.ts";
 
 export default defineConfig({
   repo: { url: "https://github.com/pingdotgg/t3code", name: "T3 Code" },
@@ -76,6 +81,8 @@ export default defineConfig({
   subsystems: { from: "commit-scope", alias: { "work-log": "client-runtime" } },
   flows: { maxKeyFlows: 12 },
   llm: { mode: "off" },
+  // Dark and light screenshot walkthroughs of the real app, captured with `grt capture`.
+  visualFlows,
 });
 ```
 
@@ -83,11 +90,30 @@ No model writes the structure (`llm: { mode: "off" }`): the same two commits alw
 
 **Optional AI summaries.** Add an `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, or `GEMINI_API_KEY` repository secret and set `llm: { mode: "surgical" }`: the next run adds a plain-English overview, one or two sentences per workspace and package family, a narrative per key flow, and a stable…nightly TL;DR, labeled `AI summary · cached`. They live in a `summaries.json` overlay (snapshots stay byte-identical), and each one is cached by a hash of what it describes, so later runs only pay for what changed. A cold run on T3 Code is 84 summaries, estimated at about 30k tokens (`grt summarize --dry-run`).
 
+## Visual walkthroughs
+
+[Three storyboards](https://omaralex24.github.io/t3code-atlas/stable/walkthroughs) (16 steps, each in dark and light) show the real T3 Code web app: [workspace and agent chat](https://omaralex24.github.io/t3code-atlas/stable/walkthroughs/agent-chat), a [settings tour](https://omaralex24.github.io/t3code-atlas/stable/walkthroughs/settings), and [pairing and remote environments](https://omaralex24.github.io/t3code-atlas/stable/walkthroughs/pairing). Every screen is a 1440×900 capture at 2x, recompressed to WebP (32 images, about 3 MB).
+
+Nothing in them is mocked or drawn by hand:
+
+- [`visuals/stage/stage.mjs`](visuals/stage/stage.mjs) boots the published `t3` CLI (pinned to `0.1.13` in `scenario.mjs`) on a fresh data directory with a fictional repository ([`scenario.mjs`](visuals/stage/scenario.mjs)): a small TypeScript API with a few commits by made-up authors.
+- Its threads are real Claude turns through T3 Code's own Claude provider, played by the stand-in `claude` CLI from T3 Code's [launch-video skill](https://github.com/pingdotgg/t3code/tree/v0.1.13/.agents/skills/launch-video) (fetched at the same tag). Its edits change files for real, so the work log, checkpoints, and diffs are T3 Code's own. No model runs and no API key is needed; Codex points at a binary that refuses to start, and telemetry is off.
+- Prompts are sent through the web client, so they are the user's own messages, and the server only listens once every thread has finished.
+- [`visuals/flows.ts`](visuals/flows.ts) lists the steps: the route each one shows, the clicks that get there, and the entity it links to in the atlas. `grt capture` replays them in a dark and a light browser and writes the PNGs into each flow's `capture.dir`; [`visuals/optimize.mjs`](visuals/optimize.mjs) recompresses them in place. The WebP files are committed, so the Pages build publishes them without a browser.
+
+To capture them again (about five minutes; the first run also downloads the T3 Code runtime into `.cache/`):
+
+```sh
+pnpm install         # Playwright and sharp
+pnpm run setup       # Groundtruth, if you have not built it yet
+pnpm run capture     # grt capture, then node visuals/optimize.mjs
+```
+
 ## How it regenerates
 
 [`.github/workflows/docs.yml`](.github/workflows/docs.yml) runs at :07 and :37 past every hour, on every push to `main`, and on demand (with a `force` input):
 
-1. **`check`** (a few seconds): `git ls-remote` resolves the newest `stable` and `nightly` tags of T3 Code and Groundtruth's `HEAD`, hashes them with this config, and looks the hash up in the Actions cache. If that exact combination was already deployed, the run stops here.
+1. **`check`** (a few seconds): `git ls-remote` resolves the newest `stable` and `nightly` tags of T3 Code and Groundtruth's `HEAD`, hashes them with this config and the committed screenshots, and looks the hash up in the Actions cache. If that exact combination was already deployed, the run stops here.
 2. **`build`**: checks out Groundtruth, builds it, restores the fact cache (per-file analysis keyed by git blob SHA, so unchanged files are never re-analyzed), runs `grt build --config groundtruth.config.ts --base /t3code-atlas/ --out dist`, validates both snapshots with `grt doctor`, and uploads `dist` as the Pages artifact.
 3. **`deploy`**: publishes to GitHub Pages with `actions/deploy-pages`. No secrets needed (the build passes the optional LLM keys above only if they exist).
 
@@ -100,6 +126,7 @@ pnpm run setup    # clone and build Groundtruth into .groundtruth-fw/
 pnpm run build    # extract both channels, diff them, render the site into dist/
 pnpm run doctor   # validate the snapshots and print extractor coverage
 pnpm run serve    # http://127.0.0.1:4321/t3code-atlas/ (with MCP at /t3code-atlas/mcp)
+pnpm run capture  # re-capture the walkthrough screenshots (see Visual walkthroughs)
 pnpm run mcp      # MCP over stdio, backed by the live site
 ```
 

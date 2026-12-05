@@ -1,4 +1,5 @@
 import { defineConfig } from "@groundtruth/sdk";
+import { visualFlows } from "./visuals/flows.ts";
 
 export default defineConfig({
   repo: { url: "https://github.com/pingdotgg/t3code", name: "T3 Code" },
@@ -28,4 +29,6 @@ export default defineConfig({
   subsystems: { from: "commit-scope", alias: { "work-log": "client-runtime" } },
   flows: { maxKeyFlows: 12 },
   llm: { mode: "off" },
+  // Dark and light screenshot walkthroughs of the real app, captured with `grt capture`.
+  visualFlows,
 });

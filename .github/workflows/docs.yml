@@ -1,8 +1,9 @@
 name: Docs
 
 # Regenerates the atlas whenever upstream T3 Code tags a release or nightly, Groundtruth
-# changes, or this repository's config changes. Scheduled runs that find nothing new stop
-# after the `check` job (a few seconds, no build minutes spent on Node or extraction).
+# changes, or this repository's config or walkthrough screenshots change. Scheduled runs that
+# find nothing new stop after the `check` job (a few seconds, no build minutes spent on Node or
+# extraction).
 
 on:
   schedule:
@@ -66,7 +67,8 @@ jobs:
           latest stable "$STABLE_TAG"
           latest nightly "$NIGHTLY_TAG"
           groundtruth=$(git ls-remote "https://github.com/$GROUNDTRUTH.git" HEAD | cut -f1)
-          config=$(cat groundtruth.config.ts .github/workflows/docs.yml | sha256sum | cut -c1-16)
+          # The config, this workflow, and the committed walkthrough screenshots (by blob SHA).
+          config=$(git ls-files -s groundtruth.config.ts .github/workflows/docs.yml visuals | sha256sum | cut -c1-16)
           key=$(printf '%s\n' "$stable" "$nightly" "$groundtruth" "$config" | sha256sum | cut -c1-32)
           echo "key=$key" >> "$GITHUB_OUTPUT"
           echo "groundtruth=$groundtruth" >> "$GITHUB_OUTPUT"

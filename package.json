@@ -17,8 +17,14 @@
     "setup": "git clone --depth 1 https://github.com/OmarAlex24/groundtruth.git .groundtruth-fw && pnpm -C .groundtruth-fw install --frozen-lockfile && pnpm -C .groundtruth-fw build",
     "grt": "node .groundtruth-fw/packages/cli/bin/grt.js",
     "build": "pnpm grt build --config groundtruth.config.ts --base /t3code-atlas/ --out dist",
+    "capture": "pnpm grt capture --config groundtruth.config.ts && node visuals/optimize.mjs",
     "doctor": "pnpm grt doctor dist/stable/snapshot.json dist/nightly/snapshot.json",
     "serve": "pnpm grt serve --dir dist --base /t3code-atlas/",
     "mcp": "pnpm grt mcp --remote https://omaralex24.github.io/t3code-atlas"
+  },
+  "packageManager": "pnpm@10.34.5",
+  "devDependencies": {
+    "playwright": "^1.65.2",
+    "sharp": "^0.35.6"
   }
 }
