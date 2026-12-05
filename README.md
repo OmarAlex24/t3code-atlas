@@ -96,18 +96,27 @@ No model writes the structure (`llm: { mode: "off" }`): the same two commits alw
 
 Nothing in them is mocked or drawn by hand:
 
-- [`visuals/stage/stage.mjs`](visuals/stage/stage.mjs) boots the published `t3` CLI (pinned to `0.1.13` in `scenario.mjs`) on a fresh data directory with a fictional repository ([`scenario.mjs`](visuals/stage/scenario.mjs)): a small TypeScript API with a few commits by made-up authors.
-- Its threads are real Claude turns through T3 Code's own Claude provider, played by the stand-in `claude` CLI from T3 Code's [launch-video skill](https://github.com/pingdotgg/t3code/tree/v0.1.13/.agents/skills/launch-video) (fetched at the same tag). Its edits change files for real, so the work log, checkpoints, and diffs are T3 Code's own. No model runs and no API key is needed; Codex points at a binary that refuses to start, and telemetry is off.
+- [`visuals/stage/stage.mjs`](visuals/stage/stage.mjs) boots the published `t3` CLI at the newest stable release (or `--version <tag>`; the release last captured is in [`visuals/manifest.json`](visuals/manifest.json)) on a fresh data directory with a fictional repository ([`scenario.mjs`](visuals/stage/scenario.mjs)): a small TypeScript API with a few commits by made-up authors.
+- Its threads are real Claude turns through T3 Code's own Claude provider, played by the stand-in `claude` CLI from T3 Code's [launch-video skill](https://github.com/pingdotgg/t3code/tree/main/.agents/skills/launch-video) (fetched at the same tag). Its edits change files for real, so the work log, checkpoints, and diffs are T3 Code's own. No model runs and no API key is needed; Codex points at a binary that refuses to start, and telemetry is off.
 - Prompts are sent through the web client, so they are the user's own messages, and the server only listens once every thread has finished.
-- [`visuals/flows.ts`](visuals/flows.ts) lists the steps: the route each one shows, the clicks that get there, and the entity it links to in the atlas. `grt capture` replays them in a dark and a light browser and writes the PNGs into each flow's `capture.dir`; [`visuals/optimize.mjs`](visuals/optimize.mjs) recompresses them in place. The WebP files are committed, so the Pages build publishes them without a browser.
+- [`visuals/flows.ts`](visuals/flows.ts) lists the steps: the route each one shows, the clicks that get there, and the entity it links to in the atlas. `grt capture` replays them in a dark and a light browser and writes the PNGs into each flow's `capture.dir`; [`visuals/capture.mjs`](visuals/capture.mjs) drives it and recompresses them to WebP. The WebP files are committed, so the Pages build publishes them without a browser.
 
 To capture them again (about five minutes; the first run also downloads the T3 Code runtime into `.cache/`):
 
 ```sh
 pnpm install         # Playwright and sharp
 pnpm run setup       # Groundtruth, if you have not built it yet
-pnpm run capture     # grt capture, then node visuals/optimize.mjs
+pnpm run capture     # grt capture at the newest stable release; or: pnpm run capture -- --version v0.1.13
 ```
+
+### Automatic recapture
+
+[`.github/workflows/capture.yml`](.github/workflows/capture.yml) keeps the screenshots on the newest stable release without recapturing, or committing, when nothing changed. It runs every six hours (at :17) and on demand (with a `force` input).
+
+1. **`check`** (a few seconds, no install or browser): [`visuals/stage/check.mjs`](visuals/stage/check.mjs) (`pnpm run capture:check`) resolves the newest `stable` tag and its commit with `git ls-remote` and hashes the stage inputs (`stage.mjs`, `scenario.mjs`, `flows.ts`). If all three match `visuals/manifest.json`, it stops. If only the release is new, it asks the GitHub Compare API whether any file under `apps/web/` or `packages/client-runtime/` changed, and skips the capture if none did. If the API can't answer (rate limit, offline), it captures anyway.
+2. **`capture`**: runs `pnpm run capture -- --version <tag>`. `stage.mjs` refuses to boot until `t3@<version>` is on npm. Before any new WebP replaces a committed one, [`visuals/stage/diff.mjs`](visuals/stage/diff.mjs) decodes both to RGBA and counts the pixels where some channel differs by 8/255 or more. If no more than 0.15% of pixels differ (`--threshold`), the committed file stays byte for byte, so re-encode noise never reaches git. The manifest records the release, the stage hash, and each image's sha256 and size; it is only rewritten when one of those changes. Two captures on the same machine differ by at most about 0.02% of pixels, but another machine's Chromium and fonts shift glyphs by a pixel, so the first capture in CI after a hand capture replaces every image once. The job prints `Updated X/32 images, Y visually unchanged`, then commits `visuals/` only if `git status` shows a change. After pushing, it dispatches `docs.yml`, because pushes made with `GITHUB_TOKEN` don't trigger other workflows.
+
+The walkthrough descriptions ("Captured from T3 Code …") read the version from the manifest, so they stay accurate with each release. `node --test visuals/stage/diff.test.mjs` tests the comparator and checks the manifest against the committed images.
 
 ## How it regenerates
 

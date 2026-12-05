@@ -1,0 +1,112 @@
+name: Capture
+
+# Recaptures the walkthrough screenshots when a new upstream stable release changes UI code, or
+# when the stage (visuals/stage, visuals/flows.ts) changes. Two gates keep it zero-waste:
+#   1. `check` (a few seconds, no install or browser) compares the newest stable tag, its commit,
+#      and the stage against visuals/manifest.json; a release that touched no files under apps/web
+#      or packages/client-runtime is skipped.
+#   2. `capture` keeps every committed WebP that is visually identical to the new screenshot, and
+#      commits only if something under visuals/ really changed.
+# A push made with GITHUB_TOKEN doesn't trigger other workflows, so it dispatches docs.yml itself.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Capture even if the manifest says the screenshots are current
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: capture
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  GROUNDTRUTH: OmarAlex24/groundtruth
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      should_capture: ${{ steps.check.outputs.should_capture }}
+      stable_tag: ${{ steps.check.outputs.stable_tag }}
+      stable_commit: ${{ steps.check.outputs.stable_commit }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Anything new to capture?
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # Compare API rate limit
+        run: |
+          node visuals/stage/check.mjs --github-output | tee -a "$GITHUB_STEP_SUMMARY"
+
+  capture:
+    needs: check
+    if: needs.check.outputs.should_capture == 'true' || inputs.force == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out Groundtruth
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.GROUNDTRUTH }}
+          path: .groundtruth-fw
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            .groundtruth-fw/pnpm-lock.yaml
+
+      - name: Install
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm -C .groundtruth-fw install --frozen-lockfile
+          pnpm -C .groundtruth-fw build
+          pnpm exec playwright install --with-deps chromium
+
+      - name: Cache the T3 Code runtime
+        uses: actions/cache@v4
+        with:
+          path: .cache/t3code-capture
+          key: t3code-capture-${{ needs.check.outputs.stable_tag }}
+          restore-keys: t3code-capture-
+
+      - name: Capture
+        run: pnpm run capture -- --version "${{ needs.check.outputs.stable_tag }}" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit and redeploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.check.outputs.stable_tag }}
+        run: |
+          if [ -z "$(git status --porcelain visuals/)" ]; then
+            echo "No visual changes; nothing to commit." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add visuals/
+          git commit -m "chore(visuals): capture T3 Code $TAG screenshots"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          gh workflow run docs.yml --ref "$GITHUB_REF_NAME" -f force=true
+          echo "Committed $(git rev-parse --short HEAD) and dispatched docs.yml." | tee -a "$GITHUB_STEP_SUMMARY"

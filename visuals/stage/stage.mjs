@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Stages the real T3 Code for `grt capture`: the published `t3` CLI (T3_VERSION), a fresh data
-// directory, the fictional workspace in ./scenario.mjs, and threads played by T3 Code's own
+// Stages the real T3 Code for `grt capture`: the published `t3` CLI at a stable release, a fresh
+// data directory, the fictional workspace in ./scenario.mjs, and threads played by T3 Code's own
 // stand-in Claude CLI (fake-claude.mjs from its launch-video skill, fetched at the same tag),
 // so no model or API key is involved. Keeps running until terminated (grt capture stops it).
 //
@@ -10,6 +10,9 @@
 // The server binds its port only once every thread has finished, so readyUrl answering means
 // the workspace is ready. Pairing tokens are one-time, and grt capture opens one browser
 // context per theme, so each visit to the pairing helper mints a fresh token.
+//
+// The release is `--version <tag>`, else $T3_CAPTURE_VERSION (set by `pnpm run capture`), else the
+// newest upstream stable tag; its `t3` npm package must already be published.
 import { execFile, execFileSync, spawn } from "node:child_process";
 import { chmodSync, copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
@@ -17,7 +20,13 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import { AUTHORS, COMMITS, MACHINE, PROJECT, T3_VERSION, THREADS } from "./scenario.mjs";
+import { argValue, assertPublished, normalizeTag, resolveStable } from "./release.mjs";
+import { AUTHORS, COMMITS, MACHINE, PROJECT, THREADS } from "./scenario.mjs";
+
+const version = argValue("version") ?? process.env.T3_CAPTURE_VERSION;
+const TAG = version ? normalizeTag(version) : (await resolveStable()).tag;
+const T3_VERSION = TAG.slice(1);
+await assertPublished(TAG);
 
 const PORT = Number(process.env.T3_CAPTURE_PORT ?? 38773);
 const PAIR_PORT = PORT + 1;
@@ -33,7 +42,7 @@ const home = join(stage, "home"); // HOME for the server: no real dotfiles or cr
 const bin = join(stage, "bin"); // first on PATH: the stand-in `claude` and a `codex` that refuses
 const baseDir = join(stage, "t3"); // T3 Code data directory (--base-dir)
 const workspace = join(home, "code", PROJECT);
-const fakeClaude = join(cache, `fake-claude-v${T3_VERSION}.mjs`);
+const fakeClaude = join(cache, `fake-claude-${TAG}.mjs`);
 const log = (message) => process.stderr.write(`stage: ${message}\n`);
 
 const npmCache = execFileSync("npm", ["config", "get", "cache"], { encoding: "utf8" }).trim();
@@ -64,7 +73,7 @@ mkdirSync(home, { recursive: true });
 mkdirSync(runtimeHome, { recursive: true });
 
 if (!existsSync(fakeClaude)) {
-  const url = `https://raw.githubusercontent.com/pingdotgg/t3code/v${T3_VERSION}/.agents/skills/launch-video/scripts/fake-claude.mjs`;
+  const url = `https://raw.githubusercontent.com/pingdotgg/t3code/${TAG}/.agents/skills/launch-video/scripts/fake-claude.mjs`;
   const response = await fetch(url);
   if (!response.ok) throw new Error(`GET ${url}: HTTP ${response.status}`);
   writeFileSync(fakeClaude, await response.text(), { mode: 0o755 });
@@ -201,14 +210,17 @@ try {
 }
 await seeding.stop();
 
-// 3. Serve on the capture port, plus the pairing helper.
-await startServer(PORT);
+// 3. Serve on the capture port, plus the pairing helper. The server answers HTTP a moment before
+// it reports ready, and grt capture opens the helper as soon as readyUrl answers, so the helper
+// listens first and waits for the server before minting a token.
+const capturing = startServer(PORT);
 createServer((request, response) => {
-  pairingUrl(PORT).then(
+  capturing.then(() => pairingUrl(PORT)).then(
     (location) => response.writeHead(302, { location }).end(),
     (error) => response.writeHead(500).end(String(error)),
   );
 }).listen(PAIR_PORT, "127.0.0.1");
+await capturing;
 log(`ready: http://127.0.0.1:${PORT} (pair through http://127.0.0.1:${PAIR_PORT}/)`);
 await new Promise(() => {});
 

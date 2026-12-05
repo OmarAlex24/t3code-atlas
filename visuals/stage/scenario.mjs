@@ -2,9 +2,6 @@
 // few commits by fictional authors, and the agent turns the stand-in Claude CLI plays for each
 // thread. Nothing here comes from a real person, repository, or model.
 
-/** The published `t3` CLI the screenshots are captured from (npm `t3@<version>`, git tag `v<version>`). */
-export const T3_VERSION = "0.1.13";
-
 export const MACHINE = { label: "Workstation", kind: "desktop" };
 export const PROJECT = "trailhead";
 
