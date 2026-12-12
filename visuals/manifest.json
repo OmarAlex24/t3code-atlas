@@ -1,24 +1,24 @@
 {
-  "version": "v0.1.15",
-  "commit": "4a68c84103da3859d8b363a009216590b1b795ed",
+  "version": "v0.1.16",
+  "commit": "64fe9a63cd58b36bf61ef950796c1a2f7fcfcbff",
   "stageHash": "26c32dfd9040c50c7c7b90bbc2397f63660c3a2ae66447fcd76d435c4f7a1904",
-  "capturedAt": "2026-12-08T18:24:16.584Z",
+  "capturedAt": "2026-12-12T22:13:47.551Z",
   "images": {
     "agent-chat/command-palette.dark.webp": {
-      "sha256": "a3942422c4e97092c12a17a1777d5fd4e68195a3714e85045c78e1e3aa4ef083",
-      "bytes": 54680
+      "sha256": "4c24793494ff4f76fda5e1fd23da75913727fa03271e79fa8a5c0be8634fcb82",
+      "bytes": 55076
     },
     "agent-chat/command-palette.light.webp": {
-      "sha256": "5c85e56eea403a04abae10c78fb3b56c65e1bc9a3c36467bb06992e24eb45c92",
-      "bytes": 54976
+      "sha256": "b2fc6cee42a0d33f47ebf64eab7d3c1e36651fc645c73e16583c980ae5ac49f3",
+      "bytes": 55266
     },
     "agent-chat/model-picker.dark.webp": {
-      "sha256": "513a085aeb747c0247b187dfdb5671acfca60a1f23e1b9ff13f040e38f5fe099",
-      "bytes": 174006
+      "sha256": "a1e2ed7411be9a199ede9828f17f515b560cc66c3377f576d96710c8e725555a",
+      "bytes": 171086
     },
     "agent-chat/model-picker.light.webp": {
-      "sha256": "26d12ea5d78ed4ab644de176d9ae06404995d2e2ad54ecb7497e908d81ce0f65",
-      "bytes": 170512
+      "sha256": "2fc60eba926fcaf720c8837d096493b9534fb47dd571bede9eead4a299a8223f",
+      "bytes": 167612
     },
     "agent-chat/new-thread.dark.webp": {
       "sha256": "8ca0e644bd2ba2d5ffdd5de130c5f5cb725d4e636819cf604d805394b55f4674",
@@ -29,20 +29,20 @@
       "bytes": 67190
     },
     "agent-chat/thread.dark.webp": {
-      "sha256": "d155e77303a184804d90cb7e609f000745e0f6d43aa72d6374eaacd520640503",
-      "bytes": 149352
+      "sha256": "a95a181a6dd03b30a155977fed8e017b7fc2c9951f8b087b1f8cd6eda2142e88",
+      "bytes": 148982
     },
     "agent-chat/thread.light.webp": {
-      "sha256": "52e8b6ec8bae11736967a240b99957706146d978734c78397d897bea09f13073",
-      "bytes": 146800
+      "sha256": "ff39a6b25ccf48393956864875eff7fbbb62b49150709dd968dc3b723f752113",
+      "bytes": 146366
     },
     "agent-chat/turn-diff.dark.webp": {
-      "sha256": "e8da5f35f34d41ec981db0826e11cb9934898d4c743b6daa0e12a68ee2302a8d",
-      "bytes": 199436
+      "sha256": "78143e4b5042a262aeee5b034f986248354dc22326802bff8ef80062e21c85c0",
+      "bytes": 199126
     },
     "agent-chat/turn-diff.light.webp": {
-      "sha256": "85baeb9fdaebc93538725957c4498cddf010b985432af8dc9fc46d40c7c2614a",
-      "bytes": 194172
+      "sha256": "a581b07ba6bbf3e8aaa5a1a0dfed2cff73452062be337b2abdca0534bec9b48d",
+      "bytes": 193736
     },
     "agent-chat/workspace.dark.webp": {
       "sha256": "7928f195d1d650ccc65f92f875d6c26c640e6671a1828b63624e5f4938ccee84",
@@ -53,20 +53,20 @@
       "bytes": 72236
     },
     "pairing/add-environment.dark.webp": {
-      "sha256": "3bb64cf96d2bf503f2bfbee9f00f32c4353d6022a4194f02b042211688d60777",
-      "bytes": 35184
+      "sha256": "2a5a51ba98c737e1cd113cfc8d5c21465bf5b05c0fcf81762a8778912450b822",
+      "bytes": 35464
     },
     "pairing/add-environment.light.webp": {
-      "sha256": "17c35a2862966483f942239ecb54d180c1dce3866d0aec52d894422dcba4ecc9",
-      "bytes": 37386
+      "sha256": "bb5065290b4a95ac014b44c90fced0bdd1f12389138d27b470a93863e2536bd7",
+      "bytes": 37704
     },
     "pairing/environments.dark.webp": {
-      "sha256": "61b3be44d2671bf79f2a0be3afd8b364acf34209f0caa6880f749e0ba43a234f",
-      "bytes": 56820
+      "sha256": "a88b3f0b8491484210a91a6b01897eb424cbe1919766fe5ed9263995345a9e22",
+      "bytes": 58784
     },
     "pairing/environments.light.webp": {
-      "sha256": "9705962e19148903428be237e3a57911eda2522883c410a8602429704be78ac4",
-      "bytes": 57998
+      "sha256": "894a8da81847fb5d6cea8da613e25d19b65886676d1ca760e0c857d2865e1e04",
+      "bytes": 60260
     },
     "pairing/mobile-app.dark.webp": {
       "sha256": "625923e8a2b6e203a407d18f254a7c184f42361b9ac681e25cb8321ef30d086b",
@@ -157,12 +157,12 @@
       "bytes": 86168
     },
     "routes/settings/archived.dark.webp": {
-      "sha256": "c45171c8920799bf0148b78d6335afb5d4d8bb2b6603d459a76affae578844d7",
-      "bytes": 47608
+      "sha256": "30866b75269d2d4f863637b5758081e30242c2a95509726a7e37f6128f1c86b2",
+      "bytes": 55502
     },
     "routes/settings/archived.light.webp": {
-      "sha256": "e58b03f3881db0b60702a94988c1ebc3f69051d7415a5cea14fd1e3d4ff2be6c",
-      "bytes": 48858
+      "sha256": "755cfcdabcf068e8fb567274ff9666cb6327505594b2655a6dcaec36bcda9cfd",
+      "bytes": 56368
     },
     "routes/settings/browser.dark.webp": {
       "sha256": "c001714a99c71c8b774bcdb5f7c0b9b041b7256553217dbef1a6f1ec4f14a5e1",
@@ -181,12 +181,12 @@
       "bytes": 96238
     },
     "routes/settings/connections.dark.webp": {
-      "sha256": "9af9e78bc00167c9ebaa20b6dbf6eeda0d1ce4a77b8946531b630cf47af3161b",
-      "bytes": 56256
+      "sha256": "15732acffa19f47597698934277ba60039c7abf52fed67cec3d2ffc5fdb1eb54",
+      "bytes": 58200
     },
     "routes/settings/connections.light.webp": {
-      "sha256": "da617289e4c490cdd03ce226f54d714b5b1d0d3797fbc8a8a0f0ddddaf1aa6c5",
-      "bytes": 57746
+      "sha256": "0958248cf539c4fab1a7b8f3b98c251e4e681b7ce724b4120a2470f72bc99f7f",
+      "bytes": 59778
     },
     "routes/settings/devices.dark.webp": {
       "sha256": "4f00e56b8b500da2bf5adbc7dbe4e2fc86a80c01e223910f240b71416703520e",
@@ -201,16 +201,16 @@
       "bytes": 110430
     },
     "routes/settings/diagnostics.light.webp": {
-      "sha256": "38fed5efab2c8253b1ddf345d4801efccbc86f1d6454b9fef756ccb1fd83e94f",
-      "bytes": 110966
+      "sha256": "f6af7dea207e7ecee9f8a4288781e30186a06fbf58b5b65c44aef54f3eaf051f",
+      "bytes": 110578
     },
     "routes/settings/diffs.dark.webp": {
-      "sha256": "f0bc6c27517b0b935d4d0e0cdbc6fdfee53059c99c07db25076d5d962945ce70",
-      "bytes": 94590
+      "sha256": "06f56f2e65f44904a858f2ff5fd0b008cdabc48259c185f0311f01f392d669db",
+      "bytes": 97334
     },
     "routes/settings/diffs.light.webp": {
-      "sha256": "ba36a6fbe12cb8098c536f16568c18d4cb96984f0d323f64a22fe432d35c7fdb",
-      "bytes": 95892
+      "sha256": "77a7c725f8d105082700798e37a80771fffe4b9b424e9ea800c5f34875da85e6",
+      "bytes": 98626
     },
     "routes/settings/general.dark.webp": {
       "sha256": "c838aee063d436c276b526f61837ef8b6b1154d64ceee4c261df59a2b04a3a30",
@@ -229,12 +229,12 @@
       "bytes": 79020
     },
     "routes/settings/labs.dark.webp": {
-      "sha256": "cf1047e0838e44c144e70f68ad402c40151bd682b623c863f3091a080203af40",
-      "bytes": 146416
+      "sha256": "07faf0374ddc4de0e4c2a9f999e09aaf382ff66575dc1c1f2ce2755d34baa90f",
+      "bytes": 152058
     },
     "routes/settings/labs.light.webp": {
-      "sha256": "ec6f909ff82ae3088653a9daa9d021232d3f0df83a65223d266b457f0ee94687",
-      "bytes": 146902
+      "sha256": "9f70c6bd77dd6319a7f2c0cd61020d11ea53d2a6ee6ece72b6ba9ecfe2f56b62",
+      "bytes": 152302
     },
     "routes/settings/maintenance.dark.webp": {
       "sha256": "e846311768f083dd0d57de6a918c057e86c6dcc85ec7b0588d8035813a702e3f",
@@ -245,20 +245,20 @@
       "bytes": 112240
     },
     "routes/settings/open-source-licenses.dark.webp": {
-      "sha256": "e2d468b161e514227bcd4f73c31b64f71e57aa1144978dd5a6d685a58d2f6045",
-      "bytes": 122736
+      "sha256": "ddcc35815c8f0f16923344df9a4027fb8a6608050b7fa417f45ccc7516dd14b9",
+      "bytes": 129694
     },
     "routes/settings/open-source-licenses.light.webp": {
-      "sha256": "e17221de3f9c47bb473aad7afeefb0972d48002430242535811b5f267fd3837c",
-      "bytes": 122836
+      "sha256": "7147806ff047009a3dba9b9ac84518df390fbef6d2506bbf5ecb3dcf5f68a81c",
+      "bytes": 129740
     },
     "routes/settings/projects.dark.webp": {
-      "sha256": "bddfc17b77dd408f5add73744bb315f2d2c1f38d6031497e4cca2bac1de95a9e",
-      "bytes": 67390
+      "sha256": "1c483282570971abd4ac8d77d6e7cab36828571145f3e7907f8b05b3852f18b5",
+      "bytes": 77520
     },
     "routes/settings/projects.light.webp": {
-      "sha256": "f3265de13535d38341404282bcc8da6d15780ef459ff74c62f53affdde39bd05",
-      "bytes": 68468
+      "sha256": "c2a7a2886bc574436911072324120371741eacdeaa54329be9d07367ec7db3d2",
+      "bytes": 78180
     },
     "routes/settings/providers.dark.webp": {
       "sha256": "40789662513f24b30b932fb07b476b6a4f96fe46f1494bf6a42b65c71f0d0314",
@@ -269,12 +269,12 @@
       "bytes": 93874
     },
     "routes/settings/scheduled-tasks.dark.webp": {
-      "sha256": "a1339527e6481e9973c9386b9621eea64631d04039d8f21faa149f39decaaef0",
-      "bytes": 51336
+      "sha256": "bea780adf176c8126566885181047dc51446fd12b4506c1d8fe4e287c349e6b5",
+      "bytes": 106690
     },
     "routes/settings/scheduled-tasks.light.webp": {
-      "sha256": "d9a46ff591986d0db8f1e281582f124d5a48cd475e5fa4d24bf89b75675d7bc5",
-      "bytes": 52414
+      "sha256": "d4189133b1943456475294fdf6d9d77375f9867653bf1ad1c318371c3c679443",
+      "bytes": 106544
     },
     "routes/settings/snap-shot.dark.webp": {
       "sha256": "136b0e224562803ebdf938c3f8b5b39dc51903dd84fee64f223bcfc2233547ff",
@@ -289,8 +289,8 @@
       "bytes": 120570
     },
     "routes/settings/source-control.light.webp": {
-      "sha256": "d34acd74cb1687e48cfdf6837efaf28ecd6ca64913a2212d5b0a1291ca6e78f7",
-      "bytes": 90718
+      "sha256": "58eab3fd07c2a71c08233b69dd3e0d4679c155c6116a00117af958488767c59d",
+      "bytes": 121224
     },
     "routes/settings/threads.dark.webp": {
       "sha256": "3a5fa4dbc8ff5520a8efe61aa0869a93e576d572eb345eb5680bfad92f85886f",
@@ -309,12 +309,12 @@
       "bytes": 67058
     },
     "routes/settings/voice.dark.webp": {
-      "sha256": "e0645cf92ebf0bc03d845922af1a31710a69a773a90bf6e18bf9e97a7c39fdd5",
-      "bytes": 86088
+      "sha256": "a9da8b2120f91f763fc452c6ab4dd8320288fb55880cb293eca3b83036659972",
+      "bytes": 95720
     },
     "routes/settings/voice.light.webp": {
-      "sha256": "c2f44ba1f27e58791bec04fe515e5c33867347c3df5f3161448030438df306b7",
-      "bytes": 87276
+      "sha256": "143f4e0d86043c49c143192f6bb07cae6e77364a1f237d0ebc4e5c84308ec9f4",
+      "bytes": 96822
     },
     "routes/settings/worktrees.dark.webp": {
       "sha256": "889aa40629443981e25e79a44f2618b44af5f47378f387eecd0d3adf6249660d",
