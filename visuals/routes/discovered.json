@@ -3,8 +3,8 @@
   "flow": "screens",
   "source": {
     "channel": "stable",
-    "commit": "7d83e0cad934e53da313b1e4e410695d9706669d",
-    "ref": "v0.1.17"
+    "commit": "54edf6af83e72fefa86c2977afdd762b9075101c",
+    "ref": "v0.1.18"
   },
   "flows": [
     {
@@ -281,7 +281,7 @@
     {
       "id": "screens",
       "title": "App screens",
-      "description": "Every other static screen in T3 Code's route table, discovered and captured automatically. Captured from T3 Code 0.1.16.",
+      "description": "Every other static screen in T3 Code's route table, discovered and captured automatically. Captured from T3 Code 0.1.17.",
       "steps": [
         {
           "id": "issues",
@@ -333,6 +333,17 @@
           "caption": "The /workflows screen, defined in apps/web/src/routes/_chat.workflows.tsx. Discovered from the route table and captured automatically.",
           "route": "/workflows",
           "linkedEntity": "route:@t3tools/web:/_chat/workflows",
+          "themes": [
+            "dark",
+            "light"
+          ]
+        },
+        {
+          "id": "wrapped",
+          "title": "Wrapped",
+          "caption": "The /wrapped screen, defined in apps/web/src/routes/wrapped.tsx. Discovered from the route table and captured automatically.",
+          "route": "/wrapped",
+          "linkedEntity": "route:@t3tools/web:/wrapped",
           "themes": [
             "dark",
             "light"
